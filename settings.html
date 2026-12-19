@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #111827;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 100;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      background-color: #f3f4f6;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: #111827;
+      border-radius: 2px;
+    }
+
+    /* Sidebar Overlay & Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 190;
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 270px;
+      height: 100vh;
+      background-color: #ffffff;
+      border-left: 1px solid #e5e7eb;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.06);
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .sidebar-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .close-btn:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-separator {
+      height: 1px;
+      background-color: #e5e7eb;
+      margin: 4px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #f9fafb;
+      color: #111827;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active {
+      color: #111827;
+    }
+
+    .nav-item.active .nav-label {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    .nav-item.active .nav-label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: #2563eb;
+      border-radius: 999px;
+    }
+
+    .nav-item.premium-link {
+      color: #b45309;
+    }
+
+    .nav-item.premium-link:hover {
+      background-color: #fffbeb;
+      color: #92400e;
+    }
+
+    /* Main Container */
+    .settings-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 96px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-intro {
+      margin-bottom: 6px;
+    }
+
+    .settings-intro h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .settings-intro p {
+      font-size: 0.92rem;
+      color: #6b7280;
+    }
+
+    /* Accordion / Selection Cards */
+    .setting-section {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.025);
+      transition: border-color 0.2s ease;
+    }
+
+    .setting-section.open {
+      border-color: #93c5fd;
+    }
+
+    .section-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .section-trigger:hover {
+      background-color: #f9fafb;
+    }
+
+    .trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trigger-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trigger-icon.security {
+      background-color: #fef2f2;
+      color: #dc2626;
+    }
+
+    .trigger-icon.prefs {
+      background-color: #f0fdf4;
+      color: #16a34a;
+    }
+
+    .trigger-icon.updates {
+      background-color: #faf5ff;
+      color: #7c3aed;
+    }
+
+    .trigger-icon.help {
+      background-color: #fffbeb;
+      color: #d97706;
+    }
+
+    .trigger-icon.about {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .trigger-text h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .trigger-text span {
+      font-size: 0.82rem;
+      color: #6b7280;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: #9ca3af;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .setting-section.open .chevron {
+      transform: rotate(180deg);
+      color: #2563eb;
+    }
+
+    .section-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .setting-section.open .section-body {
+      display: block;
+    }
+
+    /* Account Info Layout */
+    .account-pfp-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid #f3f4f6;
+      margin-bottom: 14px;
+    }
+
+    .account-pfp {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e5e7eb;
+      background-color: #f3f4f6;
+    }
+
+    .account-pfp-meta h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .account-pfp-meta p {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-field {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .info-field-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .info-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #111827;
+      word-break: break-word;
+    }
+
+    .mini-action-btn {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .mini-action-btn:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    /* Security Action Buttons */
+    .security-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+    }
+
+    .security-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background-color: #f9fafb;
+    }
+
+    .security-row.danger {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .security-row-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .security-row.danger .security-row-info h4 {
+      color: #dc2626;
+    }
+
+    .security-row-info p {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    .btn-logout {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #111827;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #f3f4f6;
+    }
+
+    .btn-delete {
+      background-color: #dc2626;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Toggle Rows (Preferences) */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+    }
+
+    .toggle-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .toggle-info p {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: '';
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #2563eb;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Update Log Card */
+    .update-log-box {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .update-entry {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .update-entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .update-version {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .update-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background-color: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .update-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    /* About Us Box */
+    .about-box {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .about-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 18px;
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+      padding: 8px;
+    }
+
+    .about-box h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .about-box p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      line-height: 1.5;
+      max-width: 440px;
+    }
+
+    .copyright-pill {
+      margin-top: 6px;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* Confirmation Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      z-index: 300;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .modal-card p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background-color: #e5e7eb;
+      border: none;
+      color: #374151;
+    }
+
+    .btn-cancel:hover {
+      background-color: #d1d5db;
+    }
+
+    .btn-confirm-danger {
+      background-color: #dc2626;
+      border: none;
+      color: #ffffff;
+    }
+
+    .btn-confirm-danger:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <span class="header-title">Settings</span>
+    <button id="open-menu-btn" class="menu-btn" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <span class="sidebar-brand">Chime</span>
+      <button id="close-menu-btn" class="close-btn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav>
+      <ul class="nav-list">
+        <li>
+          <a href="homescreen.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            <span class="nav-label">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <span class="nav-label">Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="assets.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="nav-label">Asset Store</span>
+          </a>
+        </li>
+        <li>
+          <a href="wallet.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2.5 5 5a2.5 2.5 0 0 1-5 0" />
+              <line x1="12" y1="6" x2="12" y2="18" />
+            </svg>
+            <span class="nav-label">Wallet</span>
+          </a>
+        </li>
+        <li>
+          <a href="premium.html" class="nav-item premium-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span class="nav-label">Membership</span>
+          </a>
+        </li>
+        <li aria-hidden="true">
+          <div class="nav-separator"></div>
+        </li>
+        <li>
+          <a href="settings.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Settings Content -->
+  <main class="settings-wrapper">
+    <div class="settings-intro">
+      <h1>Settings</h1>
+      <p>Manage your Chime account, security, preferences, updates, and app info.</p>
+    </div>
+
+    <!-- 1. Account -->
+    <section class="setting-section open" data-section="account">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>Account</h2>
+            <span>Email, password, username, bio, and profile picture</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="account-pfp-row">
+          <img id="acct-pfp" src="pfpu.png" alt="Profile Picture" class="account-pfp" />
+          <div class="account-pfp-meta">
+            <h3 id="acct-pfp-name">Untitled</h3>
+            <p>Profile Picture</p>
+          </div>
+          <a href="profile.html" class="mini-action-btn" style="margin-left: auto;">Edit Profile</a>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">Username</span>
+              <span class="info-value" id="acct-username">Untitled</span>
+            </div>
+          </div>
+
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">Email</span>
+              <span class="info-value" id="acct-email">Not set</span>
+            </div>
+          </div>
+
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">Password</span>
+              <span class="info-value" id="acct-password">••••••••</span>
+            </div>
+            <button type="button" id="toggle-password-btn" class="mini-action-btn">Show</button>
+          </div>
+
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">Bio</span>
+              <span class="info-value" id="acct-bio">Nothing here yet...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Security -->
+    <section class="setting-section" data-section="security">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon security">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>Security</h2>
+            <span>Log out or permanently delete your account</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="security-stack">
+          <div class="security-row">
+            <div class="security-row-info">
+              <h4>Log Out</h4>
+              <p>Sign out of this session. Your account and saved data will be kept.</p>
+            </div>
+            <button type="button" id="logout-btn" class="btn-logout">Log Out</button>
+          </div>
+
+          <div class="security-row danger">
+            <div class="security-row-info">
+              <h4>Delete Account</h4>
+              <p>Permanently deletes everything in your account, drafts, and settings.</p>
+            </div>
+            <button type="button" id="open-delete-btn" class="btn-delete">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Preferences -->
+    <section class="setting-section" data-section="preferences">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon prefs">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>Preferences</h2>
+            <span>Notifications, sound effects, and feed behavior</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="toggle-list">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h4>Alerts &amp; Notifications</h4>
+              <p>Show unread badge dots for new Chime alerts</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pref-notifs" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h4>Daily Gift Reminders</h4>
+              <p>Highlight the Daily Gifts banner on the Home screen</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pref-daily" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <h4>Auto-Save Drafts</h4>
+              <p>Keep studio projects saved locally while editing</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pref-autosave" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Update Log -->
+    <section class="setting-section" data-section="updates">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon updates">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>Update Log</h2>
+            <span>Latest patch notes and Chime version history</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="update-log-box">
+          <div class="update-entry">
+            <div class="update-entry-header">
+              <span class="update-version">0.6.0 — December 19th, 2026</span>
+              <span class="update-badge">Latest</span>
+            </div>
+            <ul class="update-list">
+              <li>1､ Add Settings Menu</li>
+              <li>2､ Adding features to newer users</li>
+              <li>3､ Bug Fixes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Help & Support -->
+    <section class="setting-section" data-section="help">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon help">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>Help &amp; Feedback</h2>
+            <span>Contact the Chime team or share suggestions</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="info-grid" style="padding-top: 16px;">
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">Support Email</span>
+              <span class="info-value">chimecyw@gmail.com</span>
+            </div>
+          </div>
+          <div class="info-field">
+            <div class="info-field-text">
+              <span class="info-label">App Version</span>
+              <span class="info-value">Chime 0.6.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About Us -->
+    <section class="setting-section" data-section="about">
+      <button type="button" class="section-trigger">
+        <div class="trigger-left">
+          <div class="trigger-icon about">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div class="trigger-text">
+            <h2>About Us</h2>
+            <span>Logo, app info, and copyright</span>
+          </div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="section-body">
+        <div class="about-box">
+          <img src="logo.png" alt="Chime Logo" class="about-logo" />
+          <h3>Chime</h3>
+          <p>Create, share, and explore worlds, updates, and daily rewards with the Chime community.</p>
+          <div class="copyright-pill">&copy; 2026 - 2027 Avah Incorporation</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card">
+      <h2>Delete Account?</h2>
+      <p><strong>Are you sure?</strong> This will permanently delete everything in your account and take you back to the login screen.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="btn-cancel">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn-confirm-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Sidebar Controls
+    const openMenuBtn = document.getElementById('open-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      sidebar.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+      sidebar.setAttribute('aria-hidden', 'true');
+    }
+
+    openMenuBtn.addEventListener('click', openSidebar);
+    closeMenuBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    // Accordion Sections
+    document.querySelectorAll('.setting-section').forEach((section) => {
+      const trigger = section.querySelector('.section-trigger');
+      trigger.addEventListener('click', () => {
+        section.classList.toggle('open');
+      });
+    });
+
+    // Load Account Data from localStorage
+    const PROFILE_STORAGE_KEY = 'chime_profile_data_v4';
+    const PREFS_STORAGE_KEY = 'chime_settings_prefs_v1';
+
+    let profileData = {
+      name: 'Untitled',
+      description: 'Nothing here yet...',
+      pfpDataUrl: 'pfpu.png'
+    };
+
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY));
+      if (savedProfile) {
+        profileData = { ...profileData, ...savedProfile };
+      }
+    } catch (e) {}
+
+    // Attempt to read saved email/password if stored by index.html
+    const storedEmail = localStorage.getItem('chime_user_email') || localStorage.getItem('userEmail') || profileData.email || 'Not set';
+    const storedPassword = localStorage.getItem('chime_user_password') || localStorage.getItem('userPassword') || profileData.password || '••••••••';
+
+    document.getElementById('acct-pfp').src = profileData.pfpDataUrl || 'pfpu.png';
+    document.getElementById('acct-pfp-name').textContent = profileData.name || 'Untitled';
+    document.getElementById('acct-username').textContent = profileData.name || 'Untitled';
+    document.getElementById('acct-bio').textContent = profileData.description || 'Nothing here yet...';
+    document.getElementById('acct-email').textContent = storedEmail;
+
+    // Password Show/Hide Toggle
+    const acctPasswordEl = document.getElementById('acct-password');
+    const togglePasswordBtn = document.getElementById('toggle-password-btn');
+    let passwordVisible = false;
+
+    function getMaskedPassword(pwd) {
+      if (!pwd || pwd === '••••••••') return '••••••••';
+      return '•'.repeat(Math.max(6, pwd.length));
+    }
+
+    acctPasswordEl.textContent = getMaskedPassword(storedPassword);
+
+    togglePasswordBtn.addEventListener('click', () => {
+      passwordVisible = !passwordVisible;
+      acctPasswordEl.textContent = passwordVisible ? storedPassword : getMaskedPassword(storedPassword);
+      togglePasswordBtn.textContent = passwordVisible ? 'Hide' : 'Show';
+    });
+
+    // Security: Log Out (keeps account) -> index.html
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // Security: Delete Account (clears everything) -> index.html
+    const deleteModal = document.getElementById('delete-modal');
+    const openDeleteBtn = document.getElementById('open-delete-btn');
+    const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+    openDeleteBtn.addEventListener('click', () => {
+      deleteModal.classList.add('open');
+      deleteModal.setAttribute('aria-hidden', 'false');
+    });
+
+    cancelDeleteBtn.addEventListener('click', () => {
+      deleteModal.classList.remove('open');
+      deleteModal.setAttribute('aria-hidden', 'true');
+    });
+
+    deleteModal.addEventListener('click', (e) => {
+      if (e.target === deleteModal) {
+        deleteModal.classList.remove('open');
+        deleteModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    confirmDeleteBtn.addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    });
+
+    // Save/Load Preferences Toggles
+    const prefNotifs = document.getElementById('pref-notifs');
+    const prefDaily = document.getElementById('pref-daily');
+    const prefAutosave = document.getElementById('pref-autosave');
+
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY));
+      if (savedPrefs) {
+        prefNotifs.checked = savedPrefs.notifs !== false;
+        prefDaily.checked = savedPrefs.daily !== false;
+        prefAutosave.checked = savedPrefs.autosave !== false;
+      }
+    } catch (e) {}
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
+        notifs: prefNotifs.checked,
+        daily: prefDaily.checked,
+        autosave: prefAutosave.checked
+      }));
+    }
+
+    prefNotifs.addEventListener('change', savePrefs);
+    prefDaily.addEventListener('change', savePrefs);
+    prefAutosave.addEventListener('change', savePrefs);
+  </script>
+
+</body>
+</html>
+
