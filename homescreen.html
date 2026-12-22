@@ -53,7 +53,6 @@
       gap: 10px;
     }
 
-    /* Earned SVG Badges Tray (Top Right next to Hamburger Menu) */
     .badges-tray {
       display: flex;
       align-items: center;
@@ -92,7 +91,6 @@
       color: #92400e;
     }
 
-    /* Daily Gifts Trigger Button in Top Bar */
     .gift-trigger-btn {
       position: relative;
       background: linear-gradient(135deg, #eff6ff, #dbeafe);
@@ -131,7 +129,6 @@
       border: 2px solid #ffffff;
     }
 
-    /* Notification Bell Icon Button (Right next to Hamburger Menu) */
     .notif-bell-btn {
       position: relative;
       background: transparent;
@@ -172,7 +169,6 @@
       display: block;
     }
 
-    /* Top-right Menu Button */
     .menu-btn {
       background: transparent;
       border: none;
@@ -414,7 +410,6 @@
       font-weight: 600;
     }
 
-    /* Full Notification Detail View */
     .alert-detail-view {
       display: none;
       flex-direction: column;
@@ -567,7 +562,6 @@
       color: #111827;
     }
 
-    /* Sidebar Navigation Links */
     .nav-list {
       list-style: none;
       display: flex;
@@ -639,13 +633,214 @@
     .feed-container {
       max-width: 600px;
       margin: 0 auto;
-      padding: 96px 20px 120px;
+      padding: 96px 20px 128px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Daily Gifts Banner Card on Feed */
+    .community-identity-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .community-identity-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .community-identity-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+    }
+
+    .community-identity-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .community-name-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 220px;
+    }
+
+    .community-name-input {
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #111827;
+      background-color: #f8fafc;
+      outline: none;
+      max-width: 210px;
+      width: 100%;
+    }
+
+    .community-name-input:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .drafts-strip-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drafts-strip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drafts-strip-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drafts-pill-badge {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .drafts-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drafts-mini-btn {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drafts-mini-btn:hover {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+
+    .drafts-mini-btn.primary {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .drafts-mini-btn.primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .drafts-preview-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .draft-chip-card {
+      min-width: 195px;
+      max-width: 220px;
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .draft-chip-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+    }
+
+    .draft-chip-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .draft-chip-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .draft-chip-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .draft-chip-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drafts-empty-hint {
+      font-size: 0.82rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
     .daily-gifts-banner {
       background: linear-gradient(135deg, #1e3a8a, #2563eb 55%, #3b82f6);
       color: #ffffff;
@@ -772,6 +967,10 @@
       background: linear-gradient(135deg, #10b981, #047857);
     }
 
+    .author-avatar.avatar-user {
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+    }
+
     .author-meta {
       display: flex;
       flex-direction: column;
@@ -781,6 +980,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .author-name {
@@ -799,10 +999,27 @@
       border-radius: 999px;
     }
 
+    .community-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
     .post-date {
       font-size: 0.78rem;
       color: #6b7280;
       margin-top: 2px;
+    }
+
+    .post-title-heading {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
     }
 
     .post-image-wrap {
@@ -842,12 +1059,13 @@
       color: #1f2937;
       word-break: break-word;
       margin-bottom: 16px;
+      white-space: pre-wrap;
     }
 
-    /* Post Actions (Like Button) */
     .post-actions {
       display: flex;
       align-items: center;
+      gap: 8px;
       padding-top: 12px;
       border-top: 1px solid #f3f4f6;
     }
@@ -893,6 +1111,264 @@
       fill: #ef4444;
       stroke: #ef4444;
       transform: scale(1.12);
+    }
+
+    .comment-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .comment-toggle-btn:hover {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .comments-drawer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #e5e7eb;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comments-drawer.open {
+      display: flex;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .comment-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #111827;
+      background-color: #f8fafc;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .comment-submit-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .comment-submit-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .comments-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comment-item {
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #6b7280;
+      font-weight: 700;
+    }
+
+    .comment-author {
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+      color: #1f2937;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-reply-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      color: #2563eb;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .comment-reply-btn:hover {
+      text-decoration: underline;
+    }
+
+    .replies-list {
+      margin-left: 16px;
+      padding-left: 12px;
+      border-left: 2px solid #dbeafe;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .reply-item {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .reply-form {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .reply-form.open {
+      display: flex;
+    }
+
+    /* Drafts Modal on Homescreen */
+    .editor-drafts-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 465;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .editor-drafts-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .editor-drafts-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.28);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .editor-drafts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-draft-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background-color: #f8fafc;
+    }
+
+    .editor-draft-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .editor-draft-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #ffffff;
+    }
+
+    .editor-draft-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .editor-draft-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .editor-draft-info h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .editor-draft-info p {
+      font-size: 0.76rem;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Daily Gifts Modal */
@@ -961,7 +1437,6 @@
       display: block;
     }
 
-    /* Interactive Gift Showcase Stage */
     .gift-stage {
       background: radial-gradient(circle at 50% 25%, #eff6ff 0%, #e0e7ff 65%, #dbeafe 100%);
       border: 1.5px solid #bfdbfe;
@@ -1079,7 +1554,6 @@
       color: #111827;
     }
 
-    /* 7-Day Streak Grid */
     .days-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1155,7 +1629,6 @@
       line-height: 1.25;
     }
 
-    /* 30-Day Membership Progress Box */
     .membership-milestone-box {
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
       border: 1px solid #fcd34d;
@@ -1368,7 +1841,7 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Report Modal Styling */
+    /* Report Screen Modal Styling */
     .report-modal {
       position: fixed;
       inset: 0;
@@ -1449,7 +1922,8 @@
     }
 
     .report-group select,
-    .report-group textarea {
+    .report-group textarea,
+    .report-group input[type="text"] {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #d1d5db;
@@ -1463,7 +1937,8 @@
     }
 
     .report-group select:focus,
-    .report-group textarea:focus {
+    .report-group textarea:focus,
+    .report-group input[type="text"]:focus {
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
@@ -1509,12 +1984,65 @@
       background-color: #1d4ed8;
     }
 
-    /* Floating Center Create Button (FAB) */
-    .fab-create {
+    /* Floating Center Create Button (FAB) & Game/Post Picker */
+    .fab-anchor {
       position: fixed;
       bottom: 32px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fab-choice-menu {
+      position: absolute;
+      bottom: 72px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      min-width: 168px;
+    }
+
+    .fab-choice-menu.open {
+      display: flex;
+    }
+
+    .fab-choice-btn {
+      width: 100%;
+      background-color: #ffffff;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .fab-choice-btn:hover {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .fab-choice-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: #2563eb;
+    }
+
+    .fab-create {
       width: 60px;
       height: 60px;
       border-radius: 50%;
@@ -1526,25 +2054,138 @@
       justify-content: center;
       box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
       cursor: pointer;
-      text-decoration: none;
       transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      z-index: 90;
     }
 
     .fab-create:hover {
       background-color: #1d4ed8;
-      transform: translateX(-50%) translateY(-2px);
+      transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42);
     }
 
     .fab-create:active {
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
     }
 
     .fab-create svg {
       width: 28px;
       height: 28px;
       stroke-width: 2.5;
+    }
+
+    /* New Post Composer Modal */
+    .post-composer-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 470;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .post-composer-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .post-composer-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.28);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .gallery-plus-box {
+      width: 100%;
+      min-height: 148px;
+      border-radius: 16px;
+      border: 2px dashed #93c5fd;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .gallery-plus-box:hover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .gallery-plus-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-plus-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .post-publish-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .post-publish-btn:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    .post-publish-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .home-toast {
+      position: fixed;
+      bottom: 104px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 500;
+    }
+
+    .home-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -1553,10 +2194,8 @@
   <header class="top-bar">
     <span class="header-title">Home</span>
     <div class="top-bar-right">
-      <!-- Earned Custom SVG Badges Displayed Next to Hamburger Menu -->
       <div id="top-badges-tray" class="badges-tray"></div>
 
-      <!-- Daily Gifts Trigger -->
       <button type="button" id="open-daily-btn" class="gift-trigger-btn" aria-label="Daily Gifts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="8" width="18" height="4" rx="1"></rect>
@@ -1568,7 +2207,6 @@
         <span id="daily-notif-dot" class="notif-dot"></span>
       </button>
 
-      <!-- Notification Bell Icon Right By Hamburger Menu -->
       <button type="button" id="open-notifs-btn" class="notif-bell-btn" aria-label="Alerts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
@@ -1577,7 +2215,6 @@
         <span id="notif-unread-dot" class="notif-unread-dot"></span>
       </button>
 
-      <!-- Hamburger Menu -->
       <button id="open-menu-btn" class="menu-btn" aria-label="Open menu">
         <span></span>
         <span></span>
@@ -1661,7 +2298,31 @@
 
   <!-- Homescreen Feed -->
   <main class="feed-container" id="feed-container">
-    <!-- Daily Gifts Banner -->
+    <section class="community-identity-card" aria-label="Community Name">
+      <div class="community-identity-left">
+        <span class="community-identity-label">Community Name</span>
+        <span id="active-community-name-display" class="community-identity-name">Not set</span>
+      </div>
+      <div class="community-name-edit-row">
+        <input type="text" id="community-name-input" class="community-name-input" maxlength="40" placeholder="Enter your name..." />
+        <button type="button" id="save-community-name-btn" class="drafts-mini-btn primary">Save Name</button>
+      </div>
+    </section>
+
+    <section class="drafts-strip-card" aria-label="Game Editor Drafts">
+      <div class="drafts-strip-header">
+        <div class="drafts-strip-title">
+          <span>Your Game Drafts</span>
+          <span id="home-drafts-count" class="drafts-pill-badge">0</span>
+        </div>
+        <div class="drafts-strip-actions">
+          <button type="button" id="open-home-drafts-btn" class="drafts-mini-btn">View All</button>
+          <a href="create1.html" class="drafts-mini-btn primary">Open Editor</a>
+        </div>
+      </div>
+      <div id="home-drafts-preview" class="drafts-preview-row"></div>
+    </section>
+
     <div class="daily-gifts-banner">
       <div class="daily-banner-info">
         <h3 id="banner-streak-title">Daily Gifts — Day 1</h3>
@@ -1672,8 +2333,11 @@
 
     <div class="feed-section-label">Latest Feed</div>
 
-    <!-- Post: CCYW Winter Gift -->
-    <article class="post-card" data-post-id="post_dec1_winter">
+    <!-- User-Published Posts Render Here Above Official Posts -->
+    <div id="community-posts-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+
+    <!-- Official Posts -->
+    <article class="post-card" data-post-id="post_dec12_050_plan">
       <div class="post-header">
         <div class="author-info">
           <div class="author-avatar avatar-ccyw">CC</div>
@@ -1696,11 +2360,21 @@ Hello! Update 0.5.0 is taking pretty long, but here are features we plan out for
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
-    <!-- Post: CCYW Upcoming Update -->
-    <article class="post-card" data-post-id="post_dec1_update_030">
+    <article class="post-card" data-post-id="post_dec12_upcoming_050">
       <div class="post-header">
         <div class="author-info">
           <div class="author-avatar avatar-news">UN</div>
@@ -1723,10 +2397,20 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
-    <!-- Post: CCYW Winter Gift -->
     <article class="post-card" data-post-id="post_dec1_winter">
       <div class="post-header">
         <div class="author-info">
@@ -1753,6 +2437,17 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
@@ -1779,10 +2474,20 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
-    <!-- Post: CCYW Delightful Post -->
     <article class="post-card" data-post-id="post_dec1_delightful">
       <div class="post-header">
         <div class="author-info">
@@ -1806,10 +2511,20 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
-    <!-- Post: CCYW Test -->
     <article class="post-card" data-post-id="post_dec1_test">
       <div class="post-header">
         <div class="author-info">
@@ -1833,10 +2548,20 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
 
-    <!-- Post: CCYW Welcome -->
     <article class="post-card" data-post-id="post_nov23_ccyw_welcome">
       <div class="post-header">
         <div class="author-info">
@@ -1860,9 +2585,68 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           </svg>
           <span class="like-count">0</span>
         </button>
+        <button type="button" class="comment-toggle-btn" aria-label="Comments">
+          <span>Comments</span>
+          <span class="comment-count">0</span>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <form class="comment-form">
+          <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+          <button type="submit" class="comment-submit-btn">Comment</button>
+        </form>
+        <div class="comments-thread"></div>
       </div>
     </article>
   </main>
+
+  <!-- Post Composer Modal (Opened when clicking "Post" after pressing +) -->
+  <div id="post-composer-modal" class="post-composer-modal" aria-hidden="true">
+    <div class="post-composer-card">
+      <div class="alerts-modal-header">
+        <h2>Create a Post</h2>
+        <button type="button" id="close-post-composer-btn" class="report-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="new-post-form" class="report-form">
+        <div class="report-group">
+          <label>Image (Optional)</label>
+          <div id="post-gallery-trigger" class="gallery-plus-box" role="button" tabindex="0" aria-label="Import image from gallery">
+            <svg id="post-plus-svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="post-plus-label" class="gallery-plus-label">Tap + to choose from your gallery</span>
+            <img id="post-image-preview" src="" alt="Selected post image" style="display: none;" />
+          </div>
+          <input type="file" id="post-gallery-input" accept="image/*" style="display: none;" />
+        </div>
+
+        <div class="report-group">
+          <label for="post-title-input">Title</label>
+          <input type="text" id="post-title-input" maxlength="80" placeholder="" />
+        </div>
+
+        <div class="report-group">
+          <label for="post-desc-input">Description</label>
+          <textarea id="post-desc-input" maxlength="500" placeholder=""></textarea>
+        </div>
+
+        <button type="submit" id="publish-post-btn" class="post-publish-btn">Publish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Editor Drafts Modal on Homescreen -->
+  <div id="editor-drafts-modal" class="editor-drafts-modal" aria-hidden="true">
+    <div class="editor-drafts-card">
+      <div class="alerts-modal-header">
+        <h2>Saved Game Drafts</h2>
+        <button type="button" id="close-editor-drafts-btn" class="report-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="editor-drafts-list" class="editor-drafts-list"></div>
+    </div>
+  </div>
 
   <!-- Alerts / Notifications Modal -->
   <div id="alerts-modal" class="alerts-modal" aria-hidden="true">
@@ -1872,7 +2656,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         <button type="button" id="close-alerts-btn" class="report-close-btn" aria-label="Close Alerts">&times;</button>
       </div>
 
-      <!-- Library List View -->
       <div id="alerts-list-view">
         <div class="alerts-toolbar" style="margin-bottom: 12px;">
           <span id="alerts-count-text" class="alerts-count-text">0 Alerts</span>
@@ -1884,7 +2667,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         <div id="alerts-list" class="alerts-list"></div>
       </div>
 
-      <!-- Full Notification Detail View -->
       <div id="alert-detail-view" class="alert-detail-view">
         <button type="button" id="alert-back-btn" class="alert-back-btn">
           &larr; Back to Alerts
@@ -1913,12 +2695,10 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         <button type="button" id="close-daily-btn" class="report-close-btn" aria-label="Close">&times;</button>
       </div>
 
-      <!-- Streak Lost Notification -->
       <div id="streak-lost-alert" class="streak-lost-alert">
         You lost your Daily Gifts streak! Because you missed a day, you are starting over from Day 1 again.
       </div>
 
-      <!-- Animated Gift Showcase Stage -->
       <div class="gift-stage">
         <div id="gift-vault-visual" class="gift-vault-visual">
           <svg id="gift-stage-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1933,7 +2713,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         <div id="gift-reveal-banner" class="gift-reveal-banner"></div>
       </div>
 
-      <!-- Streak & Total Days Summary -->
       <div class="daily-stats-row">
         <div class="stat-pill">
           <span class="stat-pill-label">Current Streak</span>
@@ -1945,10 +2724,8 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         </div>
       </div>
 
-      <!-- 7-Day Reward Schedule -->
       <div class="days-grid" id="days-grid"></div>
 
-      <!-- 30-Day Membership Progress -->
       <div class="membership-milestone-box">
         <div class="milestone-top">
           <span class="milestone-title-left">
@@ -2018,14 +2795,95 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     </div>
   </div>
 
-  <!-- Floating Create Button -->
-  <a href="create1.html" class="fab-create" aria-label="Create">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19"></line>
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-    </svg>
-  </a>
-  <script>
+  <!-- Floating Create Button (+) with Controller ("Game") & Note ("Post") Options -->
+  <div class="fab-anchor">
+    <div id="fab-choice-menu" class="fab-choice-menu" role="menu" aria-label="Create options">
+      <a href="create1.html" class="fab-choice-btn" role="menuitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <line x1="15" y1="13" x2="15.01" y2="13"></line>
+          <line x1="18" y1="11" x2="18.01" y2="11"></line>
+          <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+        </svg>
+        <span>Game</span>
+      </a>
+
+      <button type="button" id="fab-post-choice-btn" class="fab-choice-btn" role="menuitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span>Post</span>
+      </button>
+    </div>
+
+    <button type="button" id="fab-create-btn" class="fab-create" aria-label="Create Game or Post" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="home-toast" class="home-toast"></div>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://vsnnxbfqvmcrkdmplxrr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ERhPZtotDcSr1EVZGUqLfQ_OqlMMzp0';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const homeToastEl = document.getElementById('home-toast');
+    function showHomeToast(msg) {
+      homeToastEl.textContent = msg;
+      homeToastEl.classList.add('show');
+      setTimeout(() => {
+        homeToastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    // ==========================================
+    // PERSISTENT COMMUNITY NAME
+    // ==========================================
+    const COMMUNITY_NAME_KEY = 'chime_community_name_v1';
+    const communityNameDisplay = document.getElementById('active-community-name-display');
+    const communityNameInput = document.getElementById('community-name-input');
+    const saveCommunityNameBtn = document.getElementById('save-community-name-btn');
+
+    function getSavedCommunityName() {
+      return (localStorage.getItem(COMMUNITY_NAME_KEY) || '').trim();
+    }
+
+    function refreshCommunityNameUI() {
+      const savedName = getSavedCommunityName();
+      communityNameDisplay.textContent = savedName || 'Not set';
+      if (savedName && !communityNameInput.value) {
+        communityNameInput.value = savedName;
+      }
+    }
+
+    saveCommunityNameBtn.addEventListener('click', () => {
+      const cleaned = communityNameInput.value.trim();
+      if (!cleaned) {
+        localStorage.removeItem(COMMUNITY_NAME_KEY);
+        communityNameInput.value = '';
+        refreshCommunityNameUI();
+        showHomeToast('Community name cleared');
+        return;
+      }
+      localStorage.setItem(COMMUNITY_NAME_KEY, cleaned);
+      refreshCommunityNameUI();
+      showHomeToast(`Saved community name: ${cleaned}`);
+    });
+
+    refreshCommunityNameUI();
+
+    // Sidebar toggle
     const openMenuBtn = document.getElementById('open-menu-btn');
     const closeMenuBtn = document.getElementById('close-menu-btn');
     const sidebar = document.getElementById('sidebar');
@@ -2048,6 +2906,671 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     overlay.addEventListener('click', closeSidebar);
 
     // ==========================================
+    // + BUTTON PICKER (GAME -> create1.html, POST -> COMPOSER)
+    // ==========================================
+    const fabCreateBtn = document.getElementById('fab-create-btn');
+    const fabChoiceMenu = document.getElementById('fab-choice-menu');
+    const fabPostChoiceBtn = document.getElementById('fab-post-choice-btn');
+
+    const postComposerModal = document.getElementById('post-composer-modal');
+    const closePostComposerBtn = document.getElementById('close-post-composer-btn');
+    const newPostForm = document.getElementById('new-post-form');
+    const postGalleryTrigger = document.getElementById('post-gallery-trigger');
+    const postGalleryInput = document.getElementById('post-gallery-input');
+    const postPlusSvg = document.getElementById('post-plus-svg');
+    const postPlusLabel = document.getElementById('post-plus-label');
+    const postImagePreview = document.getElementById('post-image-preview');
+    const postTitleInput = document.getElementById('post-title-input');
+    const postDescInput = document.getElementById('post-desc-input');
+    const publishPostBtn = document.getElementById('publish-post-btn');
+    const communityPostsList = document.getElementById('community-posts-list');
+
+    let selectedPostImageDataUrl = '';
+
+    function closeFabMenu() {
+      fabChoiceMenu.classList.remove('open');
+      fabCreateBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    fabCreateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = fabChoiceMenu.classList.toggle('open');
+      fabCreateBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('.fab-anchor')) {
+        closeFabMenu();
+      }
+    });
+
+    function resetPostComposer() {
+      selectedPostImageDataUrl = '';
+      postGalleryInput.value = '';
+      postImagePreview.src = '';
+      postImagePreview.style.display = 'none';
+      postPlusSvg.style.display = 'block';
+      postPlusLabel.style.display = 'block';
+      postTitleInput.value = '';
+      postDescInput.value = '';
+    }
+
+    fabPostChoiceBtn.addEventListener('click', () => {
+      closeFabMenu();
+      resetPostComposer();
+      postComposerModal.classList.add('open');
+      postComposerModal.setAttribute('aria-hidden', 'false');
+    });
+
+    closePostComposerBtn.addEventListener('click', () => {
+      postComposerModal.classList.remove('open');
+      postComposerModal.setAttribute('aria-hidden', 'true');
+    });
+
+    postComposerModal.addEventListener('click', (e) => {
+      if (e.target === postComposerModal) {
+        postComposerModal.classList.remove('open');
+        postComposerModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    postGalleryTrigger.addEventListener('click', () => postGalleryInput.click());
+    postGalleryTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        postGalleryInput.click();
+      }
+    });
+
+    postGalleryInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        selectedPostImageDataUrl = String(event.target.result || '');
+        if (selectedPostImageDataUrl) {
+          postImagePreview.src = selectedPostImageDataUrl;
+          postImagePreview.style.display = 'block';
+          postPlusSvg.style.display = 'none';
+          postPlusLabel.style.display = 'none';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // PERSISTENT POST LIKES
+    // ==========================================
+    const LIKES_STORAGE_KEY = 'chime_post_likes_v1';
+
+    function loadLikes() {
+      try {
+        return JSON.parse(localStorage.getItem(LIKES_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLikes(likesMap) {
+      localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify(likesMap));
+    }
+
+    const likesState = loadLikes();
+
+    function bindLikeButton(card) {
+      const postId = card.dataset.postId;
+      const likeBtn = card.querySelector('.like-btn');
+      const likeCountEl = card.querySelector('.like-count');
+      if (!postId || !likeBtn || !likeCountEl) return;
+
+      const postLikeData = likesState[postId] || { liked: false, count: 0 };
+
+      function updateLikeUI() {
+        likeCountEl.textContent = postLikeData.count;
+        likeBtn.classList.toggle('liked', Boolean(postLikeData.liked));
+      }
+
+      updateLikeUI();
+
+      likeBtn.addEventListener('click', () => {
+        if (postLikeData.liked) {
+          postLikeData.liked = false;
+          postLikeData.count = Math.max(0, postLikeData.count - 1);
+        } else {
+          postLikeData.liked = true;
+          postLikeData.count += 1;
+        }
+        likesState[postId] = postLikeData;
+        saveLikes(likesState);
+        updateLikeUI();
+      });
+    }
+
+    // ==========================================
+    // COMMENTS & REPLIES ON POSTS
+    // ==========================================
+    const commentsByPost = new Map();
+
+    function escapePostHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatCommentTime(isoStr) {
+      if (!isoStr) return 'Just now';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return 'Just now';
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' +
+        d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderCardComments(card) {
+      const postKey = card.dataset.postId;
+      const countEl = card.querySelector('.comment-count');
+      const threadEl = card.querySelector('.comments-thread');
+      if (!postKey || !countEl || !threadEl) return;
+
+      const items = commentsByPost.get(postKey) || [];
+      countEl.textContent = String(items.length);
+
+      const topLevel = items.filter((item) => !item.parent_comment_id);
+      const repliesByParent = new Map();
+      items.forEach((item) => {
+        if (item.parent_comment_id) {
+          const list = repliesByParent.get(item.parent_comment_id) || [];
+          list.push(item);
+          repliesByParent.set(item.parent_comment_id, list);
+        }
+      });
+
+      threadEl.innerHTML = '';
+      topLevel.forEach((comment) => {
+        const commentDiv = document.createElement('div');
+        commentDiv.className = 'comment-item';
+
+        const replies = repliesByParent.get(comment.id) || [];
+        const repliesHtml = replies.map((rep) => `
+          <div class="reply-item">
+            <div class="comment-meta">
+              <span class="comment-author">${escapePostHtml(rep.author_name)}</span>
+              <span>${escapePostHtml(formatCommentTime(rep.created_at))}</span>
+            </div>
+            <div class="comment-text">${escapePostHtml(rep.body)}</div>
+          </div>
+        `).join('');
+
+        commentDiv.innerHTML = `
+          <div class="comment-meta">
+            <span class="comment-author">${escapePostHtml(comment.author_name)}</span>
+            <span>${escapePostHtml(formatCommentTime(comment.created_at))}</span>
+          </div>
+          <div class="comment-text">${escapePostHtml(comment.body)}</div>
+          <button type="button" class="comment-reply-btn">Reply</button>
+          <form class="reply-form">
+            <input type="text" class="comment-input reply-input" maxlength="300" placeholder="Write a reply..." required />
+            <button type="submit" class="comment-submit-btn">Reply</button>
+          </form>
+          <div class="replies-list">${repliesHtml}</div>
+        `;
+
+        const replyBtn = commentDiv.querySelector('.comment-reply-btn');
+        const replyForm = commentDiv.querySelector('.reply-form');
+        const replyInput = commentDiv.querySelector('.reply-input');
+
+        replyBtn.addEventListener('click', () => {
+          replyForm.classList.toggle('open');
+          if (replyForm.classList.contains('open')) {
+            replyInput.focus();
+          }
+        });
+
+        replyForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const text = replyInput.value.trim();
+          if (!text) return;
+          const authorName = getSavedCommunityName();
+          if (!authorName) {
+            showHomeToast('Set your community name at the top first');
+            communityNameInput.focus();
+            return;
+          }
+
+          const { data, error } = await supabase
+            .from('feed_comments')
+            .insert({
+              post_key: postKey,
+              parent_comment_id: comment.id,
+              author_name: authorName,
+              body: text
+            })
+            .select()
+            .single();
+
+          if (error) {
+            showHomeToast(`Reply failed: ${error.message}`);
+            return;
+          }
+
+          const currentList = commentsByPost.get(postKey) || [];
+          currentList.push(data);
+          commentsByPost.set(postKey, currentList);
+          renderCardComments(card);
+        });
+
+        threadEl.appendChild(commentDiv);
+      });
+    }
+
+    function bindCommentSystem(card) {
+      const postKey = card.dataset.postId;
+      const toggleBtn = card.querySelector('.comment-toggle-btn');
+      const drawer = card.querySelector('.comments-drawer');
+      const form = card.querySelector('.comment-form');
+      const input = card.querySelector('.comment-input');
+      if (!postKey || !toggleBtn || !drawer || !form || !input) return;
+
+      toggleBtn.addEventListener('click', () => {
+        drawer.classList.toggle('open');
+        if (drawer.classList.contains('open')) {
+          input.focus();
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        const authorName = getSavedCommunityName();
+        if (!authorName) {
+          showHomeToast('Set your community name at the top first');
+          communityNameInput.focus();
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from('feed_comments')
+          .insert({
+            post_key: postKey,
+            parent_comment_id: null,
+            author_name: authorName,
+            body: text
+          })
+          .select()
+          .single();
+
+        if (error) {
+          showHomeToast(`Comment failed: ${error.message}`);
+          return;
+        }
+
+        input.value = '';
+        const currentList = commentsByPost.get(postKey) || [];
+        currentList.push(data);
+        commentsByPost.set(postKey, currentList);
+        drawer.classList.add('open');
+        renderCardComments(card);
+      });
+
+      renderCardComments(card);
+    }
+
+    async function loadAllComments() {
+      const { data, error } = await supabase
+        .from('feed_comments')
+        .select('*')
+        .order('created_at', { ascending: true });
+
+      if (error || !Array.isArray(data)) return;
+
+      commentsByPost.clear();
+      data.forEach((row) => {
+        const list = commentsByPost.get(row.post_key) || [];
+        list.push(row);
+        commentsByPost.set(row.post_key, list);
+      });
+
+      document.querySelectorAll('.post-card').forEach((card) => {
+        renderCardComments(card);
+      });
+    }
+
+    // ==========================================
+    // FULLSCREEN IMAGE & REPORT MODAL LOGIC
+    // ==========================================
+    const fullscreenModal = document.getElementById('fullscreen-modal');
+    const fullscreenModalImg = document.getElementById('fullscreen-modal-img');
+    const fullscreenCloseBtn = document.getElementById('fullscreen-close-btn');
+    const fullscreenDotsBtn = document.getElementById('fullscreen-dots-btn');
+    const fullscreenDropdown = document.getElementById('fullscreen-dropdown');
+    const downloadImgBtn = document.getElementById('download-img-btn');
+    const reportImgBtn = document.getElementById('report-img-btn');
+
+    const reportModal = document.getElementById('report-modal');
+    const reportCloseX = document.getElementById('report-close-x');
+    const reportScreenshotImg = document.getElementById('report-screenshot-img');
+    const reportForm = document.getElementById('report-form');
+
+    let currentActiveImgSrc = '';
+
+    function bindImageFullscreen(wrap) {
+      wrap.addEventListener('click', () => {
+        const imgSrc = wrap.dataset.imgSrc;
+        if (!imgSrc) return;
+        currentActiveImgSrc = imgSrc;
+        fullscreenModalImg.src = imgSrc;
+        fullscreenDropdown.classList.remove('open');
+        fullscreenModal.classList.add('open');
+      });
+    }
+
+    document.querySelectorAll('.post-card').forEach((card) => {
+      bindLikeButton(card);
+      bindCommentSystem(card);
+      const imgWrap = card.querySelector('.post-image-wrap');
+      if (imgWrap) bindImageFullscreen(imgWrap);
+    });
+
+    fullscreenCloseBtn.addEventListener('click', () => {
+      fullscreenModal.classList.remove('open');
+      fullscreenDropdown.classList.remove('open');
+    });
+
+    fullscreenModal.addEventListener('click', (e) => {
+      if (e.target === fullscreenModal || e.target.classList.contains('fullscreen-img-container')) {
+        fullscreenModal.classList.remove('open');
+        fullscreenDropdown.classList.remove('open');
+      }
+    });
+
+    fullscreenDotsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fullscreenDropdown.classList.toggle('open');
+    });
+
+    window.addEventListener('click', () => {
+      fullscreenDropdown.classList.remove('open');
+    });
+
+    downloadImgBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fullscreenDropdown.classList.remove('open');
+      const a = document.createElement('a');
+      a.href = currentActiveImgSrc;
+      a.download = currentActiveImgSrc.split('/').pop() || 'chime-image.jpg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    reportImgBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fullscreenDropdown.classList.remove('open');
+      fullscreenModal.classList.remove('open');
+      reportScreenshotImg.src = currentActiveImgSrc;
+      reportModal.classList.add('open');
+    });
+
+    reportCloseX.addEventListener('click', () => reportModal.classList.remove('open'));
+
+    reportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Report submitted successfully. Thank you for keeping Chime safe!');
+      reportModal.classList.remove('open');
+      reportForm.reset();
+    });
+
+    // ==========================================
+    // SUPABASE COMMUNITY FEED POSTS
+    // ==========================================
+    function buildCommunityPostCard(post) {
+      const card = document.createElement('article');
+      card.className = 'post-card';
+      card.dataset.postId = `feed_${post.id}`;
+
+      const authorName = post.author_name || 'Creator';
+      const initials = authorName.slice(0, 2).toUpperCase() || 'CH';
+      const dateStr = post.created_at
+        ? new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+        : 'Just now';
+
+      const imageHtml = post.image_url
+        ? `<div class="post-image-wrap" data-img-src="${escapePostHtml(post.image_url)}"><img src="${escapePostHtml(post.image_url)}" alt="${escapePostHtml(post.title || 'Post image')}" class="post-image" /></div>`
+        : '';
+
+      const titleHtml = post.title
+        ? `<div class="post-title-heading">${escapePostHtml(post.title)}</div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="post-header">
+          <div class="author-info">
+            <div class="author-avatar avatar-user">${escapePostHtml(initials)}</div>
+            <div class="author-meta">
+              <div class="author-name-row">
+                <span class="author-name">${escapePostHtml(authorName)}</span>
+                <span class="community-tag">Community</span>
+              </div>
+              <span class="post-date">${escapePostHtml(dateStr)}</span>
+            </div>
+          </div>
+        </div>
+        ${titleHtml}
+        ${imageHtml}
+        <div class="post-body">${escapePostHtml(post.description || '')}</div>
+        <div class="post-actions">
+          <button type="button" class="like-btn" aria-label="Like post">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="like-count">0</span>
+          </button>
+          <button type="button" class="comment-toggle-btn" aria-label="Comments">
+            <span>Comments</span>
+            <span class="comment-count">0</span>
+          </button>
+        </div>
+        <div class="comments-drawer">
+          <form class="comment-form">
+            <input type="text" class="comment-input" maxlength="300" placeholder="Write a comment..." required />
+            <button type="submit" class="comment-submit-btn">Comment</button>
+          </form>
+          <div class="comments-thread"></div>
+        </div>
+      `;
+
+      bindLikeButton(card);
+      bindCommentSystem(card);
+      const wrap = card.querySelector('.post-image-wrap');
+      if (wrap) bindImageFullscreen(wrap);
+      return card;
+    }
+
+    async function loadCommunityFeedPosts() {
+      const { data, error } = await supabase
+        .from('feed_posts')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error || !Array.isArray(data)) return;
+      communityPostsList.innerHTML = '';
+      data.forEach((post) => {
+        communityPostsList.appendChild(buildCommunityPostCard(post));
+      });
+      await loadAllComments();
+    }
+
+    newPostForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const authorName = getSavedCommunityName();
+      if (!authorName) {
+        showHomeToast('Set your community name at the top first');
+        communityNameInput.focus();
+        return;
+      }
+
+      const title = postTitleInput.value.trim();
+      const description = postDescInput.value.trim();
+
+      if (!title && !description && !selectedPostImageDataUrl) {
+        showHomeToast('Add a title, description, or image first');
+        return;
+      }
+
+      publishPostBtn.disabled = true;
+      publishPostBtn.textContent = 'Publishing...';
+
+      const { data, error } = await supabase
+        .from('feed_posts')
+        .insert({
+          author_name: authorName,
+          title,
+          description,
+          image_url: selectedPostImageDataUrl || null
+        })
+        .select()
+        .single();
+
+      publishPostBtn.disabled = false;
+      publishPostBtn.textContent = 'Publish';
+
+      if (error) {
+        showHomeToast(`Publish failed: ${error.message}`);
+        return;
+      }
+
+      if (data) {
+        communityPostsList.prepend(buildCommunityPostCard(data));
+      }
+
+      postComposerModal.classList.remove('open');
+      postComposerModal.setAttribute('aria-hidden', 'true');
+      resetPostComposer();
+      showHomeToast('Published to the feed!');
+    });
+
+    loadCommunityFeedPosts();
+
+    // ==========================================
+    // EDITOR DRAFTS SYNC (chime_game_drafts_v3)
+    // ==========================================
+    const EDITOR_DRAFTS_KEY = 'chime_game_drafts_v3';
+    const homeDraftsCountEl = document.getElementById('home-drafts-count');
+    const homeDraftsPreviewEl = document.getElementById('home-drafts-preview');
+    const openHomeDraftsBtn = document.getElementById('open-home-drafts-btn');
+    const editorDraftsModal = document.getElementById('editor-drafts-modal');
+    const closeEditorDraftsBtn = document.getElementById('close-editor-drafts-btn');
+    const editorDraftsListEl = document.getElementById('editor-drafts-list');
+
+    function loadEditorDrafts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(EDITOR_DRAFTS_KEY));
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderHomeDraftsStrip() {
+      const drafts = loadEditorDrafts();
+      homeDraftsCountEl.textContent = drafts.length;
+      homeDraftsPreviewEl.innerHTML = '';
+
+      if (drafts.length === 0) {
+        homeDraftsPreviewEl.innerHTML = `<div class="drafts-empty-hint">No game drafts saved yet. Click "Open Editor" to create your first world.</div>`;
+        return;
+      }
+
+      drafts.slice(0, 4).forEach((draft) => {
+        const chip = document.createElement('div');
+        chip.className = 'draft-chip-card';
+        const iconSrc = draft.icon || 'grass.png';
+        const bgColor = draft.bgColor || '#ffffff';
+        const size = draft.gridSize || 20;
+
+        chip.innerHTML = `
+          <div class="draft-chip-icon" style="background-color: ${escapePostHtml(bgColor)};">
+            <img src="${escapePostHtml(iconSrc)}" alt="Draft Icon" />
+          </div>
+          <div class="draft-chip-meta">
+            <div class="draft-chip-name">${escapePostHtml(draft.title || 'Untitled World')}</div>
+            <div class="draft-chip-sub">${size}×${size} • ${escapePostHtml(draft.updatedAt || 'Draft')}</div>
+          </div>
+        `;
+        chip.style.cursor = 'pointer';
+        chip.addEventListener('click', () => {
+          window.location.href = 'create1.html';
+        });
+        homeDraftsPreviewEl.appendChild(chip);
+      });
+    }
+
+    function renderEditorDraftsModal() {
+      const drafts = loadEditorDrafts();
+      editorDraftsListEl.innerHTML = '';
+
+      if (drafts.length === 0) {
+        editorDraftsListEl.innerHTML = `<div class="alerts-empty">No saved game drafts found.</div>`;
+        return;
+      }
+
+      drafts.forEach((draft) => {
+        const row = document.createElement('div');
+        row.className = 'editor-draft-row';
+        const iconSrc = draft.icon || 'grass.png';
+        const bgColor = draft.bgColor || '#ffffff';
+        const size = draft.gridSize || 20;
+
+        row.innerHTML = `
+          <div class="editor-draft-left">
+            <div class="editor-draft-thumb" style="background-color: ${escapePostHtml(bgColor)};">
+              <img src="${escapePostHtml(iconSrc)}" alt="Draft Icon" />
+            </div>
+            <div class="editor-draft-info">
+              <h4>${escapePostHtml(draft.title || 'Untitled World')}</h4>
+              <p>${escapePostHtml(draft.description || 'No description provided.')} (${size}×${size})</p>
+            </div>
+          </div>
+          <a href="create1.html" class="drafts-mini-btn primary">Edit</a>
+        `;
+        editorDraftsListEl.appendChild(row);
+      });
+    }
+
+    openHomeDraftsBtn.addEventListener('click', () => {
+      renderEditorDraftsModal();
+      editorDraftsModal.classList.add('open');
+      editorDraftsModal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeEditorDraftsBtn.addEventListener('click', () => {
+      editorDraftsModal.classList.remove('open');
+      editorDraftsModal.setAttribute('aria-hidden', 'true');
+    });
+
+    editorDraftsModal.addEventListener('click', (e) => {
+      if (e.target === editorDraftsModal) {
+        editorDraftsModal.classList.remove('open');
+        editorDraftsModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === EDITOR_DRAFTS_KEY) {
+        renderHomeDraftsStrip();
+      }
+      if (e.key === COMMUNITY_NAME_KEY) {
+        refreshCommunityNameUI();
+      }
+    });
+
+    renderHomeDraftsStrip();
+
+    // ==========================================
     // NOTIFICATIONS / ALERTS SYSTEM
     // ==========================================
     const NOTIFS_STORAGE_KEY = 'chime_alerts_library_v1';
@@ -2055,20 +3578,11 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     const BORED_SENT_KEY = 'chime_bored_notif_sent_v1';
 
     function formatTimeHMS(dateObj) {
-      return dateObj.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
+      return dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
     function formatDayString(dateObj) {
-      return dateObj.toLocaleDateString([], {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric'
-      });
+      return dateObj.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     }
 
     function loadNotifications() {
@@ -2108,17 +3622,13 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
 
     function updateUnreadBadge() {
       const hasUnread = notificationsList.some(n => !n.read);
-      if (hasUnread) {
-        notifUnreadDot.classList.add('active');
-      } else {
-        notifUnreadDot.classList.remove('active');
-      }
+      notifUnreadDot.classList.toggle('active', hasUnread);
     }
 
     function addNotification({ id, creator, title, body }) {
       if (id && notificationsList.some(n => n.id === id)) return;
       const now = new Date();
-      const newNotif = {
+      notificationsList.unshift({
         id: id || 'notif_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
         creator: creator || 'CCYW',
         title,
@@ -2126,8 +3636,7 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         timestamp: now.getTime(),
         displayTime: `${formatTimeHMS(now)} • ${now.toLocaleDateString()}`,
         read: false
-      };
-      notificationsList.unshift(newNotif);
+      });
       saveNotifications(notificationsList);
       renderAlertsList();
       updateUnreadBadge();
@@ -2143,20 +3652,17 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     function openAlertDetail(notifId) {
       const notif = notificationsList.find(n => n.id === notifId);
       if (!notif) return;
-
       if (!notif.read) {
         notif.read = true;
         saveNotifications(notificationsList);
         updateUnreadBadge();
       }
-
       activeDetailNotifId = notif.id;
       detailCreatorEl.textContent = notif.creator || 'CCYW';
       detailTimeEl.textContent = notif.displayTime || '';
       detailTitleEl.textContent = notif.title;
       detailBodyEl.textContent = notif.body;
       detailToggleReadBtn.textContent = notif.read ? 'Mark as Unread' : 'Mark as Read';
-
       alertsListView.style.display = 'none';
       alertDetailView.classList.add('active');
     }
@@ -2164,10 +3670,8 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     function renderAlertsList() {
       notificationsList.sort((a, b) => b.timestamp - a.timestamp);
       updateUnreadBadge();
-
       const unreadCount = notificationsList.filter(n => !n.read).length;
       alertsCountText.textContent = `${notificationsList.length} Alert${notificationsList.length === 1 ? '' : 's'} (${unreadCount} unread)`;
-
       alertsListEl.innerHTML = '';
 
       if (notificationsList.length === 0) {
@@ -2178,48 +3682,36 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       notificationsList.forEach(notif => {
         const row = document.createElement('div');
         row.className = 'alert-row' + (notif.read ? '' : ' unread');
-
         row.innerHTML = `
           <div class="alert-row-main">
-            <span class="alert-row-dot" title="${notif.read ? 'Read' : 'Unread'}"></span>
+            <span class="alert-row-dot"></span>
             <div class="alert-row-info">
-              <span class="alert-row-title">${notif.title}</span>
-              <span class="alert-row-meta">${notif.creator || 'CCYW'} • ${notif.displayTime || ''}</span>
+              <span class="alert-row-title">${escapePostHtml(notif.title)}</span>
+              <span class="alert-row-meta">${escapePostHtml(notif.creator || 'CCYW')} • ${escapePostHtml(notif.displayTime || '')}</span>
             </div>
           </div>
           <div class="alert-row-controls">
             <button type="button" class="icon-mini-btn toggle-read-btn" title="${notif.read ? 'Mark as unread' : 'Mark as read'}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </button>
             <button type="button" class="icon-mini-btn delete delete-notif-btn" title="Remove alert">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                <path d="M10 11v6"></path>
-                <path d="M14 11v6"></path>
-              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
             </button>
           </div>
         `;
-
         row.addEventListener('click', () => openAlertDetail(notif.id));
-
         row.querySelector('.toggle-read-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           notif.read = !notif.read;
           saveNotifications(notificationsList);
           renderAlertsList();
         });
-
         row.querySelector('.delete-notif-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           notificationsList = notificationsList.filter(n => n.id !== notif.id);
           saveNotifications(notificationsList);
           renderAlertsList();
         });
-
         alertsListEl.appendChild(row);
       });
     }
@@ -2280,10 +3772,7 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
 
       if (!firstVisit) {
         const now = new Date();
-        firstVisit = {
-          timeStr: formatTimeHMS(now),
-          dayStr: formatDayString(now)
-        };
+        firstVisit = { timeStr: formatTimeHMS(now), dayStr: formatDayString(now) };
         localStorage.setItem(FIRST_VISIT_KEY, JSON.stringify(firstVisit));
       }
 
@@ -2312,7 +3801,7 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     })();
 
     // ==========================================
-    // CUSTOM SVG ARTWORK & BADGE DEFINITIONS
+    // DAILY GIFTS, STREAK, BADGES & MEMBERSHIP
     // ==========================================
     const svgArt = {
       coin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2.5 5 5a2.5 2.5 0 0 1-5 0"></path><line x1="12" y1="6" x2="12" y2="18"></line></svg>`,
@@ -2324,9 +3813,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
     };
 
-    // ==========================================
-    // DAILY GIFTS, STREAK, BADGES & MEMBERSHIP
-    // ==========================================
     const DAILY_GIFTS_KEY = 'chime_daily_gifts_v4';
     const WALLET_STORAGE_KEY = 'chime_wallet_cc_v10';
     const MEMBERSHIP_KEY = 'chime_membership_active';
@@ -2369,11 +3855,9 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       try {
         const saved = JSON.parse(localStorage.getItem(DAILY_GIFTS_KEY));
         if (!saved) return defaultState;
-
         const today = getTodayKey();
         const yesterday = getYesterdayKey();
         let state = { ...defaultState, ...saved };
-
         if (state.lastLoginDate !== today) {
           if (state.lastClaimDate === yesterday) {
             state.streakDay = state.streakDay >= 7 ? 1 : state.streakDay + 1;
@@ -2384,7 +3868,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
           state.lastLoginDate = today;
           saveDailyState(state);
         }
-
         return state;
       } catch (e) {
         return defaultState;
@@ -2402,28 +3885,13 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         let wallet = raw ? JSON.parse(raw) : {
           balance: 100,
           watchedToday: 0,
-          history: [
-            {
-              title: "+100 CC from The CCYW Team",
-              amount: "+100 CC",
-              icon: "gift.png",
-              date: "Initial Grant"
-            }
-          ],
+          history: [{ title: "+100 CC from The CCYW Team", amount: "+100 CC", icon: "gift.png", date: "Initial Grant" }],
           date: todayStr
         };
-
         wallet.balance = (typeof wallet.balance === 'number' ? wallet.balance : 100) + amount;
         const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' — ' + new Date().toLocaleDateString();
-
         wallet.history = Array.isArray(wallet.history) ? wallet.history : [];
-        wallet.history.unshift({
-          title: title,
-          amount: `+${amount} CC`,
-          icon: "gift.png",
-          date: nowStr
-        });
-
+        wallet.history.unshift({ title, amount: `+${amount} CC`, icon: "gift.png", date: nowStr });
         localStorage.setItem(WALLET_STORAGE_KEY, JSON.stringify(wallet));
       } catch (e) {}
     }
@@ -2450,7 +3918,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       const midnight = new Date(now);
       midnight.setHours(24, 0, 0, 0);
       const diffMs = Math.max(0, midnight - now);
-
       const hrs = String(Math.floor(diffMs / 3600000)).padStart(2, '0');
       const mins = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, '0');
       const secs = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, '0');
@@ -2462,7 +3929,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
 
     function renderTopBadges() {
       topBadgesTray.innerHTML = '';
-
       if (dailyState.hasMembership) {
         const memChip = document.createElement('span');
         memChip.className = 'badge-chip membership-badge';
@@ -2470,13 +3936,12 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
         memChip.innerHTML = `${svgArt.crown}<span>VIP</span>`;
         topBadgesTray.appendChild(memChip);
       }
-
       dailyState.badges.forEach(badge => {
         const chip = document.createElement('span');
         chip.className = 'badge-chip';
         chip.title = badge.name;
         const iconSvg = svgArt[badge.artKey] || svgArt.star;
-        chip.innerHTML = `${iconSvg}<span>${badge.name}</span>`;
+        chip.innerHTML = `${iconSvg}<span>${escapePostHtml(badge.name)}</span>`;
         topBadgesTray.appendChild(chip);
       });
     }
@@ -2487,7 +3952,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       const activeSlot = dailyRewardsSchedule.find(r => r.day === dailyState.streakDay) || dailyRewardsSchedule[0];
 
       renderTopBadges();
-
       dailyNotifDot.style.display = alreadyClaimedToday ? 'none' : 'block';
       document.getElementById('banner-streak-title').textContent = alreadyClaimedToday
         ? `Day ${dailyState.streakDay} Gift Claimed`
@@ -2511,12 +3975,7 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
 
       document.getElementById('modal-streak-val').textContent = `Day ${dailyState.streakDay} / 7`;
       document.getElementById('modal-total-days-val').textContent = `${dailyState.totalDays} / 30 Days`;
-
-      if (dailyState.streakLostToday) {
-        streakLostAlert.classList.add('visible');
-      } else {
-        streakLostAlert.classList.remove('visible');
-      }
+      streakLostAlert.classList.toggle('visible', Boolean(dailyState.streakLostToday));
 
       const cappedDays = Math.min(30, dailyState.totalDays);
       const pct = Math.round((cappedDays / 30) * 100);
@@ -2529,18 +3988,12 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       dailyRewardsSchedule.forEach(slot => {
         const box = document.createElement('div');
         box.className = 'day-box' + (slot.day === 7 ? ' day-7' : '');
-
         const isClaimedSlot = slot.day < dailyState.streakDay || (slot.day === dailyState.streakDay && alreadyClaimedToday);
         const isCurrentSlot = slot.day === dailyState.streakDay && !alreadyClaimedToday;
-
-        if (isClaimedSlot) {
-          box.classList.add('claimed');
-        } else if (isCurrentSlot) {
-          box.classList.add('current');
-        }
+        if (isClaimedSlot) box.classList.add('claimed');
+        else if (isCurrentSlot) box.classList.add('current');
 
         const slotSvg = isClaimedSlot ? svgArt.check : (svgArt[slot.artKey] || svgArt.coin);
-
         box.innerHTML = `
           <span class="day-num">Day ${slot.day}</span>
           <div class="day-art">${slotSvg}</div>
@@ -2580,7 +4033,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     claimDailyBtn.addEventListener('click', () => {
       const today = getTodayKey();
       if (dailyState.lastClaimDate === today) return;
-
       const reward = dailyRewardsSchedule.find(r => r.day === dailyState.streakDay) || dailyRewardsSchedule[0];
 
       giftVaultVisual.classList.remove('unboxing');
@@ -2590,13 +4042,8 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
       if (reward.type === 'cc') {
         creditWalletCC(reward.amount, `Daily Gift (Day ${reward.day})`);
       } else if (reward.type === 'badge') {
-        const alreadyHas = dailyState.badges.some(b => b.id === reward.badgeId);
-        if (!alreadyHas) {
-          dailyState.badges.push({
-            id: reward.badgeId,
-            artKey: reward.badgeArt,
-            name: reward.badgeName
-          });
+        if (!dailyState.badges.some(b => b.id === reward.badgeId)) {
+          dailyState.badges.push({ id: reward.badgeId, artKey: reward.badgeArt, name: reward.badgeName });
         }
       }
 
@@ -2609,11 +4056,10 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
 
       dailyState.lastClaimDate = today;
       dailyState.streakLostToday = false;
-
       saveDailyState(dailyState);
       renderDailyUI();
 
-      giftRevealBanner.innerHTML = `${svgArt.check}<span>Received: ${reward.label}</span>`;
+      giftRevealBanner.innerHTML = `${svgArt.check}<span>Received: ${escapePostHtml(reward.label)}</span>`;
       giftRevealBanner.classList.add('show');
     });
 
@@ -2621,141 +4067,6 @@ Upcoming Update: 0.5.0 is coming soon, packaging for the update will begin soon.
     if (dailyState.streakLostToday) {
       openDailyModal();
     }
-
-    // ==========================================
-    // PERSISTENT POST LIKES
-    // ==========================================
-    const LIKES_STORAGE_KEY = 'chime_post_likes_v1';
-
-    function loadLikes() {
-      try {
-        return JSON.parse(localStorage.getItem(LIKES_STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveLikes(likesMap) {
-      localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify(likesMap));
-    }
-
-    const likesState = loadLikes();
-
-    document.querySelectorAll('.post-card').forEach((card) => {
-      const postId = card.dataset.postId;
-      const likeBtn = card.querySelector('.like-btn');
-      const likeCountEl = card.querySelector('.like-count');
-
-      if (!postId || !likeBtn || !likeCountEl) return;
-
-      const postLikeData = likesState[postId] || { liked: false, count: 0 };
-
-      function updateLikeUI() {
-        likeCountEl.textContent = postLikeData.count;
-        if (postLikeData.liked) {
-          likeBtn.classList.add('liked');
-        } else {
-          likeBtn.classList.remove('liked');
-        }
-      }
-
-      updateLikeUI();
-
-      likeBtn.addEventListener('click', () => {
-        if (postLikeData.liked) {
-          postLikeData.liked = false;
-          postLikeData.count = Math.max(0, postLikeData.count - 1);
-        } else {
-          postLikeData.liked = true;
-          postLikeData.count += 1;
-        }
-        likesState[postId] = postLikeData;
-        saveLikes(likesState);
-        updateLikeUI();
-      });
-    });
-
-    // ==========================================
-    // FULLSCREEN IMAGE & REPORT MODAL LOGIC
-    // ==========================================
-    const fullscreenModal = document.getElementById('fullscreen-modal');
-    const fullscreenModalImg = document.getElementById('fullscreen-modal-img');
-    const fullscreenCloseBtn = document.getElementById('fullscreen-close-btn');
-    const fullscreenDotsBtn = document.getElementById('fullscreen-dots-btn');
-    const fullscreenDropdown = document.getElementById('fullscreen-dropdown');
-    const downloadImgBtn = document.getElementById('download-img-btn');
-    const reportImgBtn = document.getElementById('report-img-btn');
-
-    const reportModal = document.getElementById('report-modal');
-    const reportCloseX = document.getElementById('report-close-x');
-    const reportScreenshotImg = document.getElementById('report-screenshot-img');
-    const reportForm = document.getElementById('report-form');
-
-    let currentActiveImgSrc = '';
-
-    document.querySelectorAll('.post-image-wrap').forEach((wrap) => {
-      wrap.addEventListener('click', () => {
-        const imgSrc = wrap.dataset.imgSrc;
-        if (!imgSrc) return;
-        currentActiveImgSrc = imgSrc;
-        fullscreenModalImg.src = imgSrc;
-        fullscreenDropdown.classList.remove('open');
-        fullscreenModal.classList.add('open');
-      });
-    });
-
-    fullscreenCloseBtn.addEventListener('click', () => {
-      fullscreenModal.classList.remove('open');
-      fullscreenDropdown.classList.remove('open');
-    });
-
-    fullscreenModal.addEventListener('click', (e) => {
-      if (e.target === fullscreenModal || e.target.classList.contains('fullscreen-img-container')) {
-        fullscreenModal.classList.remove('open');
-        fullscreenDropdown.classList.remove('open');
-      }
-    });
-
-    fullscreenDotsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fullscreenDropdown.classList.toggle('open');
-    });
-
-    window.addEventListener('click', () => {
-      fullscreenDropdown.classList.remove('open');
-    });
-
-    downloadImgBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fullscreenDropdown.classList.remove('open');
-      const a = document.createElement('a');
-      a.href = currentActiveImgSrc;
-      a.download = currentActiveImgSrc.split('/').pop() || 'chime-image.jpg';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
-
-    reportImgBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      fullscreenDropdown.classList.remove('open');
-      fullscreenModal.classList.remove('open');
-      reportScreenshotImg.src = currentActiveImgSrc;
-      reportModal.classList.add('open');
-    });
-
-    reportCloseX.addEventListener('click', () => {
-      reportModal.classList.remove('open');
-    });
-
-    reportForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Report submitted successfully. Thank you for keeping Chime safe!');
-      reportModal.classList.remove('open');
-      reportForm.reset();
-    });
   </script>
-
 </body>
 </html>
-
