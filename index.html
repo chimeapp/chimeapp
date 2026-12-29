@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime — Create your World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Full-Screen Views */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+      background-color: #ffffff;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* 1. Full-Screen Landing Layout: Logo at Top, Button at Bottom */
+    #landing-screen {
+      justify-content: space-between;
+      text-align: center;
+      background: radial-gradient(circle at top center, #f8fafc 0%, #ffffff 60%);
+    }
+
+    .top-brand-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .brand-logo-wrapper {
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .brand-tagline {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    .bottom-action-area {
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Terms Checkbox & Scrollable Snippet */
+    .tos-agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.84rem;
+      color: #4b5563;
+      line-height: 1.45;
+      padding: 0 2px;
+    }
+
+    .tos-agree-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tos-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      color: #059669;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .tos-link-btn:hover {
+      color: #047857;
+    }
+
+    .tos-scroll-preview {
+      max-height: 76px;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #6b7280;
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    /* Buttons */
+    .btn-green {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 32px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -4px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-green:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-green:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 6px 12px -2px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-green:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: #f9fafb;
+      color: #374151;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 15px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f3f4f6;
+      border-color: #d1d5db;
+      color: #111827;
+    }
+
+    /* Terms & Privacy Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+      z-index: 300;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      max-height: 86vh;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .modal-close:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    .modal-scroll-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .terms-lines-list {
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .terms-lines-list li {
+      padding-left: 4px;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background-color: #f9fafb;
+    }
+
+    .modal-footer .btn-green {
+      width: auto;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+    }
+
+    .modal-footer .btn-secondary {
+      width: auto;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+    }
+
+    /* Returning User ("Is this you?") Screen */
+    #returning-screen {
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top center, #f8fafc 0%, #ffffff 65%);
+    }
+
+    .returning-container {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .returning-heading {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .returning-sub {
+      font-size: 0.92rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .account-preview-card {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .account-pfp {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #10b981;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .account-name-display {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .account-email-display {
+      font-size: 0.86rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .cloud-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #059669;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .returning-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    /* 2. Full-Screen Login Form (No Card Box) */
+    #form-screen {
+      justify-content: center;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .form-header {
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      font-size: 0.98rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #111827;
+      background: #f9fafb;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-group input:focus {
+      background: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .btn-submit {
+      margin-top: 12px;
+    }
+
+    /* 3. Full-Screen Loading View (No Card Box) */
+    #loading-screen {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .loading-container {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loader-ring {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 26px;
+    }
+
+    .spinner {
+      position: absolute;
+      inset: 0;
+      border: 4px solid #f1f5f9;
+      border-top-color: #10b981;
+      border-radius: 50%;
+      animation: spin 0.9s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+    }
+
+    .spinner-inner {
+      position: absolute;
+      inset: 7px;
+      border: 3px solid transparent;
+      border-bottom-color: #059669;
+      border-radius: 50%;
+      animation: spinReverse 1.2s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .loading-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 0.95rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .loading-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      margin-top: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loading-progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 4.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Full-Screen Landing (Logo at Top, Get Started + Terms at Bottom) -->
+  <section id="landing-screen" class="screen active">
+    <div class="top-brand-area">
+      <div class="brand-logo-wrapper">
+        <img src="logo.png" alt="Chime Logo" class="brand-logo" />
+      </div>
+      <div class="brand-title">Chime</div>
+      <div class="brand-tagline">Create your World</div>
+    </div>
+
+    <div class="bottom-action-area">
+      <button id="start-login-btn" class="btn-green" disabled>Get Started</button>
+
+      <label class="tos-agree-row">
+        <input type="checkbox" id="tos-agree-checkbox" />
+        <span>
+          Agree to Terms of Service and Privacy Policy —
+          <button type="button" id="open-tos-modal-btn" class="tos-link-btn">Read Terms &amp; Policy</button>.
+        </span>
+      </label>
+
+      <div class="tos-scroll-preview">
+        We can use your IP adress to ban you from the app if you agree to these terms. Scroll or click Read Terms &amp; Policy to view the full combined Terms of Service and Privacy Policy for Chime.
+        <button type="button" id="open-tos-preview-btn" class="tos-link-btn">Read Terms &amp; Policy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 1B: Returning User Prompt ("Is this you?") -->
+  <section id="returning-screen" class="screen">
+    <div class="returning-container">
+      <h2 class="returning-heading">Is this you?</h2>
+      <p class="returning-sub">We found your saved account in the cloud.</p>
+
+      <div class="account-preview-card">
+        <div id="returning-pfp-wrap"></div>
+        <div id="returning-name" class="account-name-display">Player</div>
+        <div id="returning-email" class="account-email-display"></div>
+        <span class="cloud-pill">Synced to Cloud</span>
+      </div>
+
+      <div class="returning-actions">
+        <button type="button" id="confirm-yes-btn" class="btn-green">Yes, continue</button>
+        <button type="button" id="confirm-no-btn" class="btn-secondary">No, create new account</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Full-Screen Account Input -->
+  <section id="form-screen" class="screen">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Welcome to Chime</h2>
+        <p>Enter your details to generate your workspace.</p>
+      </div>
+      <form id="login-form">
+        <div class="input-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" id="submit-login-btn" class="btn-green btn-submit">Continue to Studio</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Step 3: Full-Screen Loading -->
+  <section id="loading-screen" class="screen">
+    <div class="loading-container">
+      <div class="loader-ring">
+        <div class="spinner"></div>
+        <div class="spinner-inner"></div>
+      </div>
+      <div id="loading-status-text" class="loading-text">Initializing world canvas...</div>
+      <div id="loading-sub-text" class="loading-sub">Connecting secure session</div>
+      <div class="loading-progress-bar">
+        <div id="progress-fill" class="loading-progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Combined Terms of Service & Privacy Policy Modal (15 Lines) -->
+  <div id="tos-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tos-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="tos-modal-title">Terms of Service &amp; Privacy Policy</h2>
+        <button type="button" id="close-tos-modal" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-scroll-body">
+        <p style="font-size: 0.82rem; color: #6b7280;"><strong>Effective Date:</strong> December 29, 2026 &bull; <strong>Last Updated:</strong> December 29, 2026 &bull; Privacy Policy merged into Terms of Service</p>
+        <ol class="terms-lines-list">
+          <li>By using Chime, including its game creation hub, asset drawing studio, asset store, and community features, you agree to these combined Terms of Service and Privacy Policy.</li>
+          <li>We can use your IP adress to ban you from the app if you agree to these terms.</li>
+          <li>Chime's platform code, layout, branding, brushes, built-in textures, and interface design belong exclusively to Chime and its licensors.</li>
+          <li>You keep ownership of the original drawings, assets, and game worlds you create from scratch on Chime.</li>
+          <li>When you publish content to public or community areas, you grant Chime a non-exclusive, royalty-free license to host, display, and share it within the app.</li>
+          <li>You must not upload, draw, or publish content that infringes copyrights, trademarks, or other intellectual property rights of third parties.</li>
+          <li>We store drafts, gallery art, likes, preferences, and session settings locally in your browser using <code>localStorage</code> so your workspace stays responsive.</li>
+          <li>When you publish assets, games, comments, or replies, that content and your chosen creator name or profile picture are stored in our cloud database and shown to other users.</li>
+          <li>Clearing browser storage or switching devices may remove local-only drafts or settings unless saved or synced to cloud features.</li>
+          <li>You agree not to harass other users, post spam or harmful material, impersonate others, or attempt to bypass security controls or abuse database endpoints.</li>
+          <li>We may review, hide, edit, or remove content, comments, or accounts, and suspend or ban access if rules are broken or platform safety is at risk.</li>
+          <li>Any virtual coins, badges, or store prices shown in Chime are for in-app use only, have no real-world cash value, and store features may change or remain in development.</li>
+          <li>We collect basic technical and usage data necessary to operate, secure, and troubleshoot the app, and we do not sell your personal information to third-party data brokers.</li>
+          <li>Chime is provided "as is" and "as available" without warranties of any kind, and we are not responsible for data loss or content posted by other users.</li>
+          <li>We may update these combined Terms and Privacy Policy from time to time; continuing to use Chime after updates are posted means you accept the revised terms.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-close-btn" class="btn-secondary">Close</button>
+        <button type="button" id="modal-agree-btn" class="btn-green">Agree</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://vsnnxbfqvmcrkdmplxrr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_FGTe4RZSt4NQQ1JcqushRQ_0UuIIaMN';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const landingScreen = document.getElementById('landing-screen');
+    const returningScreen = document.getElementById('returning-screen');
+    const formScreen = document.getElementById('form-screen');
+    const loadingScreen = document.getElementById('loading-screen');
+
+    const startLoginBtn = document.getElementById('start-login-btn');
+    const tosCheckbox = document.getElementById('tos-agree-checkbox');
+    const openTosModalBtn = document.getElementById('open-tos-modal-btn');
+    const openTosPreviewBtn = document.getElementById('open-tos-preview-btn');
+    const tosModal = document.getElementById('tos-modal');
+    const closeTosModalBtn = document.getElementById('close-tos-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalAgreeBtn = document.getElementById('modal-agree-btn');
+
+    const confirmYesBtn = document.getElementById('confirm-yes-btn');
+    const confirmNoBtn = document.getElementById('confirm-no-btn');
+    const returningPfpWrap = document.getElementById('returning-pfp-wrap');
+    const returningNameEl = document.getElementById('returning-name');
+    const returningEmailEl = document.getElementById('returning-email');
+
+    const loginForm = document.getElementById('login-form');
+    const submitLoginBtn = document.getElementById('submit-login-btn');
+    const statusText = document.getElementById('loading-status-text');
+    const subText = document.getElementById('loading-sub-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    const CLOUD_ACCOUNT_KEY = 'chime_cloud_account_v1';
+    const TOS_KEY = 'chime_tos_agreed_v1';
+
+    function showBannedScreen(reason) {
+      document.body.innerHTML = `
+        <div style="min-height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Plus Jakarta Sans',sans-serif;text-align:center;background:#fef2f2;">
+          <div style="max-width:420px;width:100%;background:#fff;border:1.5px solid #fecaca;border-radius:20px;padding:32px 24px;box-shadow:0 12px 32px rgba(220,38,38,0.08);">
+            <h1 style="color:#dc2626;font-size:1.6rem;font-weight:800;margin-bottom:10px;">Account Banned</h1>
+            <p style="color:#374151;font-size:0.95rem;">You have been banned from accessing Chime.</p>
+            <p style="color:#6b7280;font-size:0.85rem;margin-top:10px;">Reason: ${reason || 'Violated Terms of Service'}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    async function checkIfBanned(nameVal, emailVal) {
+      try {
+        const ids = [
+          (emailVal || '').trim().toLowerCase(),
+          (nameVal || '').trim().toLowerCase()
+        ].filter(Boolean);
+        if (ids.length === 0) return false;
+
+        const { data, error } = await supabase
+          .from('banned_users')
+          .select('reason')
+          .in('identifier', ids)
+          .limit(1);
+
+        if (error) {
+          console.warn('Ban check error:', error.message);
+          return false;
+        }
+
+        if (data && data.length > 0) {
+          showBannedScreen(data[0].reason);
+          return true;
+        }
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    if (localStorage.getItem(TOS_KEY) === 'true') {
+      tosCheckbox.checked = true;
+      startLoginBtn.disabled = false;
+    }
+
+    tosCheckbox.addEventListener('change', () => {
+      startLoginBtn.disabled = !tosCheckbox.checked;
+      if (tosCheckbox.checked) {
+        localStorage.setItem(TOS_KEY, 'true');
+        localStorage.setItem('chime_tos_agreed_at', new Date().toISOString());
+      } else {
+        localStorage.removeItem(TOS_KEY);
+      }
+    });
+
+    function openTosModal() {
+      tosModal.classList.add('open');
+    }
+
+    function closeTosModal() {
+      tosModal.classList.remove('open');
+    }
+
+    openTosModalBtn.addEventListener('click', openTosModal);
+    openTosPreviewBtn.addEventListener('click', openTosModal);
+    closeTosModalBtn.addEventListener('click', closeTosModal);
+    modalCloseBtn.addEventListener('click', closeTosModal);
+    tosModal.addEventListener('click', (e) => {
+      if (e.target === tosModal) closeTosModal();
+    });
+
+    modalAgreeBtn.addEventListener('click', () => {
+      tosCheckbox.checked = true;
+      startLoginBtn.disabled = false;
+      localStorage.setItem(TOS_KEY, 'true');
+      localStorage.setItem('chime_tos_agreed_at', new Date().toISOString());
+      closeTosModal();
+    });
+
+    function switchScreen(fromScreen, toScreen) {
+      fromScreen.classList.remove('active');
+      setTimeout(() => {
+        toScreen.classList.add('active');
+      }, 250);
+    }
+
+    function getSavedCloudAccount() {
+      try {
+        const raw = localStorage.getItem(CLOUD_ACCOUNT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.loggedIn && parsed.name) {
+          return parsed;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveCloudAccount(accountData) {
+      localStorage.setItem(CLOUD_ACCOUNT_KEY, JSON.stringify({
+        ...accountData,
+        loggedIn: true,
+        cloudSyncedAt: new Date().toISOString()
+      }));
+    }
+
+    function clearCloudAccount() {
+      localStorage.removeItem(CLOUD_ACCOUNT_KEY);
+    }
+
+    function renderReturningAccount(account) {
+      const displayName = account.name.trim() || 'Player';
+      const initials = displayName
+        .split(/\s+/)
+        .map(part => part[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase() || 'CC';
+
+      returningNameEl.textContent = displayName;
+      returningEmailEl.textContent = account.email || '';
+
+      if (account.pfp) {
+        returningPfpWrap.innerHTML = `<img src="${account.pfp}" alt="${displayName}'s profile picture" class="account-pfp" onerror="this.outerHTML='<div class=\\'account-pfp\\'>${initials}</div>'" />`;
+      } else {
+        returningPfpWrap.innerHTML = `<div class="account-pfp">${initials}</div>`;
+      }
+    }
+
+    function goToHomescreen() {
+      window.location.href = 'homescreen.html';
+    }
+
+    // Initial ban check on page load for already-saved accounts
+    const initialSaved = getSavedCloudAccount();
+    if (initialSaved) {
+      checkIfBanned(initialSaved.name, initialSaved.email);
+    }
+
+    startLoginBtn.addEventListener('click', () => {
+      if (!tosCheckbox.checked) return;
+      const savedAccount = getSavedCloudAccount();
+      if (savedAccount) {
+        renderReturningAccount(savedAccount);
+        switchScreen(landingScreen, returningScreen);
+      } else {
+        switchScreen(landingScreen, formScreen);
+      }
+    });
+
+    confirmYesBtn.addEventListener('click', async () => {
+      confirmYesBtn.disabled = true;
+      confirmYesBtn.textContent = 'Checking account...';
+
+      const saved = getSavedCloudAccount();
+      if (saved) {
+        const isBanned = await checkIfBanned(saved.name, saved.email);
+        if (isBanned) return;
+      }
+
+      confirmYesBtn.textContent = 'Signing in...';
+      goToHomescreen();
+    });
+
+    confirmNoBtn.addEventListener('click', () => {
+      clearCloudAccount();
+      loginForm.reset();
+      switchScreen(returningScreen, formScreen);
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const passwordVal = document.getElementById('password').value;
+
+      submitLoginBtn.disabled = true;
+      submitLoginBtn.textContent = 'Checking account...';
+
+      const isBanned = await checkIfBanned(nameVal, emailVal);
+      if (isBanned) return;
+
+      saveCloudAccount({
+        name: nameVal,
+        email: emailVal,
+        password: passwordVal,
+        pfp: ''
+      });
+
+      switchScreen(formScreen, loadingScreen);
+
+      setTimeout(() => {
+        progressFill.style.width = '100%';
+      }, 300);
+
+      setTimeout(() => {
+        statusText.textContent = 'Saving account to cloud...';
+        subText.textContent = 'Syncing profile & preferences';
+      }, 1200);
+
+      setTimeout(() => {
+        statusText.textContent = 'Generating assets...';
+        subText.textContent = 'Setting up custom environment';
+      }, 2400);
+
+      setTimeout(() => {
+        statusText.textContent = 'Entering your world...';
+        subText.textContent = 'Almost ready';
+      }, 3700);
+
+      setTimeout(() => {
+        goToHomescreen();
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>
+
