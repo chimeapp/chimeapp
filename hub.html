@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime — The Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      height: 68px;
+      padding: 0 24px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background-color: #f3f4f6;
+      color: #374151;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover { background-color: #e5e7eb; color: #111827; }
+
+    .nav-btn.primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .nav-btn.primary:hover { background-color: #1d4ed8; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hub-header {
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hub-header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .hub-header p {
+      color: #6b7280;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .game-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .game-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .game-creator {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .game-desc {
+      font-size: 0.88rem;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    .game-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 0.78rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .play-btn {
+      background-color: #059669;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .play-btn:hover { background-color: #047857; }
+
+    .status-box {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    /* Game Detail Modal */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .detail-overlay.open { display: flex; }
+
+    .detail-card {
+      background-color: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #f3f4f6;
+      border: none;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.25rem;
+      color: #374151;
+      cursor: pointer;
+    }
+
+    .detail-cover {
+      width: 120px;
+      height: 120px;
+      border-radius: 22px;
+      border: 2px solid #e5e7eb;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .detail-play-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      background-color: #059669;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .detail-play-btn:hover { background-color: #047857; }
+
+    .creator-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+    }
+
+    .creator-pfp {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background-color: #e2e8f0;
+    }
+
+    .creator-username {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .detail-desc {
+      width: 100%;
+      background-color: #f9fafb;
+      border: 1px solid #f1f5f9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .like-btn {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      background-color: #ffffff;
+      color: #111827;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .like-btn.liked {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+      color: #dc2626;
+    }
+
+    /* Loading Screen Overlay */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #0f172a;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 350;
+    }
+
+    .loading-overlay.open { display: flex; }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #10b981;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Playable Game Overlay */
+    .gameplay-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+      z-index: 400;
+    }
+
+    .gameplay-overlay.open { display: flex; }
+
+    .gameplay-topbar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .gameplay-canvas-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+      max-height: 70vh;
+    }
+
+    .gameplay-canvas-wrap canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+    }
+
+    .gameplay-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+    }
+
+    .touch-controls { display: flex; gap: 10px; }
+
+    .touch-btn {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .touch-btn:active { background-color: rgba(5, 150, 105, 0.85); }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <a href="homescreen.html" class="nav-btn">Home</a>
+      <span style="font-weight: 800; font-size: 1.1rem;">The Hub</span>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" id="refresh-hub-btn" class="nav-btn">Refresh</button>
+      <a href="create1.html" class="nav-btn primary">Create Game</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hub-header">
+      <div>
+        <h1>Community Games Hub</h1>
+        <p>Worlds published by creators across Chime.</p>
+      </div>
+    </div>
+
+    <div id="hub-status" class="status-box">Loading published worlds...</div>
+    <div id="hub-grid" class="games-grid"></div>
+  </main>
+
+  <!-- Game Details Modal -->
+  <div id="detail-overlay" class="detail-overlay">
+    <div class="detail-card">
+      <button type="button" id="detail-close-btn" class="detail-close">&times;</button>
+      <div class="detail-cover" id="detail-cover-wrap">
+        <img id="detail-cover-img" src="grass.png" alt="Game Cover" />
+      </div>
+      <div class="detail-name" id="detail-name">Game Name</div>
+      <button type="button" id="detail-play-btn" class="detail-play-btn">▶ Play</button>
+
+      <div class="creator-row">
+        <img id="detail-creator-pfp" src="pfpu.png" alt="Creator PFP" class="creator-pfp" />
+        <span id="detail-creator-name" class="creator-username">Player</span>
+      </div>
+
+      <div class="detail-desc" id="detail-desc">No description provided.</div>
+
+      <button type="button" id="detail-like-btn" class="like-btn">
+        <span id="like-heart">♡</span>
+        <span>Like</span>
+        <span id="like-count">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loading-text" style="font-weight: 700; font-size: 1rem;">Loading game world...</div>
+  </div>
+
+  <!-- Playable Game Screen -->
+  <div id="gameplay-overlay" class="gameplay-overlay">
+    <div class="gameplay-topbar">
+      <div id="gameplay-title" style="font-size: 1.15rem; font-weight: 800;">Playing Game</div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" id="gameplay-restart-btn" class="nav-btn">Restart</button>
+        <button type="button" id="gameplay-exit-btn" class="nav-btn primary">Exit Game</button>
+      </div>
+    </div>
+    <div class="gameplay-canvas-wrap">
+      <canvas id="gameplay-canvas"></canvas>
+    </div>
+    <div class="gameplay-controls">
+      <span>Move: <b>A / D</b> or <b>← / →</b> • Jump: <b>W / ↑ / Space</b></span>
+      <div class="touch-controls">
+        <button type="button" class="touch-btn" id="gp-left">◀ Left</button>
+        <button type="button" class="touch-btn" id="gp-jump">▲ Jump</button>
+        <button type="button" class="touch-btn" id="gp-right">Right ▶</button>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const SUPABASE_URL = 'https://vsnnxbfqvmcrkdmplxrr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_FGTe4RZSt4NQQ1JcqushRQ_0UuIIaMN';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const LIKED_GAMES_KEY = 'chime_liked_hub_games_v1';
+
+    const ASSETS = {
+      grass: 'grass.png',
+      dirt: 'dirt.png',
+      water: 'water.png',
+      bush: 'bush.png',
+      lava: 'lava.png',
+      crystal: 'crystal.png',
+      character: 'character.png'
+    };
+
+    const LOADED_IMAGES = {};
+    Object.entries(ASSETS).forEach(([key, src]) => {
+      const img = new Image();
+      img.src = src;
+      LOADED_IMAGES[key] = img;
+    });
+
+    function drawCharacterSprite(ctx, p) {
+      const charImg = LOADED_IMAGES.character;
+      if (!charImg) return;
+      if (!charImg.src) {
+        charImg.src = ASSETS.character;
+      }
+      ctx.save();
+      if (p.facing === -1) {
+        ctx.translate(p.x + p.w, p.y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(charImg, 0, 0, p.w, p.h);
+      } else {
+        ctx.drawImage(charImg, p.x, p.y, p.w, p.h);
+      }
+      ctx.restore();
+    }
+
+    const statusEl = document.getElementById('hub-status');
+    const gridEl = document.getElementById('hub-grid');
+    const refreshBtn = document.getElementById('refresh-hub-btn');
+
+    const detailOverlay = document.getElementById('detail-overlay');
+    const detailCloseBtn = document.getElementById('detail-close-btn');
+    const detailCoverWrap = document.getElementById('detail-cover-wrap');
+    const detailCoverImg = document.getElementById('detail-cover-img');
+    const detailNameEl = document.getElementById('detail-name');
+    const detailPlayBtn = document.getElementById('detail-play-btn');
+    const detailCreatorPfp = document.getElementById('detail-creator-pfp');
+    const detailCreatorName = document.getElementById('detail-creator-name');
+    const detailDescEl = document.getElementById('detail-desc');
+    const detailLikeBtn = document.getElementById('detail-like-btn');
+    const likeHeartEl = document.getElementById('like-heart');
+    const likeCountEl = document.getElementById('like-count');
+
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const loadingTextEl = document.getElementById('loading-text');
+
+    const gameplayOverlay = document.getElementById('gameplay-overlay');
+    const gameplayTitleEl = document.getElementById('gameplay-title');
+    const gameplayCanvas = document.getElementById('gameplay-canvas');
+    const gameplayCtx = gameplayCanvas.getContext('2d');
+    const gameplayRestartBtn = document.getElementById('gameplay-restart-btn');
+    const gameplayExitBtn = document.getElementById('gameplay-exit-btn');
+    const gpLeftBtn = document.getElementById('gp-left');
+    const gpJumpBtn = document.getElementById('gp-jump');
+    const gpRightBtn = document.getElementById('gp-right');
+
+    let activeGame = null;
+    let playAnimId = null;
+    let playKeys = { left: false, right: false, jump: false };
+    let playerState = null;
+
+    const SOLID_BLOCKS = new Set(['grass', 'dirt', 'bush', 'crystal']);
+    const HAZARD_BLOCKS = new Set(['lava']);
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getLikedGamesSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(LIKED_GAMES_KEY)) || []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveLikedGamesSet(set) {
+      localStorage.setItem(LIKED_GAMES_KEY, JSON.stringify(Array.from(set)));
+    }
+
+    function updateLikeUI(gameId, count) {
+      const liked = getLikedGamesSet().has(String(gameId));
+      detailLikeBtn.classList.toggle('liked', liked);
+      likeHeartEl.textContent = liked ? '♥' : '♡';
+      likeCountEl.textContent = Number(count) || 0;
+    }
+
+    function openGameDetails(game) {
+      activeGame = game;
+      const iconSrc = game.icon || 'grass.png';
+      const bgColor = game.bg_color || '#ffffff';
+
+      detailCoverWrap.style.backgroundColor = bgColor;
+      detailCoverImg.src = iconSrc;
+      detailNameEl.textContent = game.title || 'Untitled World';
+      detailCreatorPfp.src = game.creator_pfp || 'pfpu.png';
+      detailCreatorName.textContent = game.creator_name || 'Player';
+      detailDescEl.textContent = game.description || 'No description provided.';
+
+      updateLikeUI(game.id, game.likes || 0);
+      detailOverlay.classList.add('open');
+    }
+
+    detailCloseBtn.addEventListener('click', () => detailOverlay.classList.remove('open'));
+    detailOverlay.addEventListener('click', (e) => {
+      if (e.target === detailOverlay) detailOverlay.classList.remove('open');
+    });
+
+    detailLikeBtn.addEventListener('click', async () => {
+      if (!activeGame) return;
+      const gameId = String(activeGame.id);
+      const likedSet = getLikedGamesSet();
+      const currentlyLiked = likedSet.has(gameId);
+      const currentLikes = Number(activeGame.likes) || 0;
+      const nextLikes = currentlyLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+      if (currentlyLiked) {
+        likedSet.delete(gameId);
+      } else {
+        likedSet.add(gameId);
+      }
+      saveLikedGamesSet(likedSet);
+      activeGame.likes = nextLikes;
+      updateLikeUI(gameId, nextLikes);
+
+      await supabase
+        .from('hub_games')
+        .update({ likes: nextLikes })
+        .eq('id', activeGame.id);
+    });
+
+    function getSpawnPosition(size, grid) {
+      const charIdx = grid.indexOf('character');
+      if (charIdx !== -1) {
+        return { x: charIdx % size, y: Math.floor(charIdx / size) };
+      }
+      for (let c = 0; c < size; c++) {
+        for (let r = 0; r < size - 1; r++) {
+          const below = grid[(r + 1) * size + c];
+          const here = grid[r * size + c];
+          if (SOLID_BLOCKS.has(below) && !SOLID_BLOCKS.has(here)) {
+            return { x: c, y: r };
+          }
+        }
+      }
+      return { x: 1, y: 1 };
+    }
+
+    function resetGameWorld(game) {
+      const size = Number(game.grid_size) || 20;
+      const grid = Array.isArray(game.grid_data) ? game.grid_data : [];
+      const tileSize = Math.max(24, Math.min(40, Math.floor(600 / size)));
+
+      gameplayCanvas.width = size * tileSize;
+      gameplayCanvas.height = size * tileSize;
+
+      const worldBlocks = grid.map((cell) => (cell === 'character' ? null : cell));
+      const spawn = getSpawnPosition(size, grid);
+
+      playerState = {
+        size,
+        bgColor: game.bg_color || '#ffffff',
+        x: spawn.x * tileSize + tileSize * 0.15,
+        y: spawn.y * tileSize + tileSize * 0.1,
+        w: tileSize * 0.7,
+        h: tileSize * 0.85,
+        vx: 0,
+        vy: 0,
+        onGround: false,
+        facing: 1,
+        tileSize,
+        worldBlocks,
+        spawnX: spawn.x * tileSize + tileSize * 0.15,
+        spawnY: spawn.y * tileSize + tileSize * 0.1
+      };
+    }
+
+    function isSolidAt(col, row, p) {
+      if (col < 0 || col >= p.size || row < 0 || row >= p.size) return false;
+      return SOLID_BLOCKS.has(p.worldBlocks[row * p.size + col]);
+    }
+
+    function hitsHazard(p) {
+      const minCol = Math.floor(p.x / p.tileSize);
+      const maxCol = Math.floor((p.x + p.w - 0.01) / p.tileSize);
+      const minRow = Math.floor(p.y / p.tileSize);
+      const maxRow = Math.floor((p.y + p.h - 0.01) / p.tileSize);
+      for (let r = minRow; r <= maxRow; r++) {
+        for (let c = minCol; c <= maxCol; c++) {
+          if (r >= 0 && r < p.size && c >= 0 && c < p.size) {
+            if (HAZARD_BLOCKS.has(p.worldBlocks[r * p.size + c])) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function stepGameplay() {
+      if (!playerState) return;
+      const p = playerState;
+      const ts = p.tileSize;
+      const moveSpeed = ts * 0.16;
+      const gravity = ts * 0.014;
+      const jumpVel = -ts * 0.27;
+      const maxFall = ts * 0.42;
+
+      if (playKeys.left && !playKeys.right) {
+        p.vx = -moveSpeed;
+        p.facing = -1;
+      } else if (playKeys.right && !playKeys.left) {
+        p.vx = moveSpeed;
+        p.facing = 1;
+      } else {
+        p.vx = 0;
+      }
+
+      if (playKeys.jump && p.onGround) {
+        p.vy = jumpVel;
+        p.onGround = false;
+      }
+
+      p.vy = Math.min(maxFall, p.vy + gravity);
+
+      p.x += p.vx;
+      if (p.x < 0) p.x = 0;
+      if (p.x + p.w > gameplayCanvas.width) p.x = gameplayCanvas.width - p.w;
+
+      if (p.vx > 0) {
+        const rightCol = Math.floor((p.x + p.w) / ts);
+        const topRow = Math.floor(p.y / ts);
+        const botRow = Math.floor((p.y + p.h - 0.01) / ts);
+        for (let r = topRow; r <= botRow; r++) {
+          if (isSolidAt(rightCol, r, p)) {
+            p.x = rightCol * ts - p.w;
+            break;
+          }
+        }
+      } else if (p.vx < 0) {
+        const leftCol = Math.floor(p.x / ts);
+        const topRow = Math.floor(p.y / ts);
+        const botRow = Math.floor((p.y + p.h - 0.01) / ts);
+        for (let r = topRow; r <= botRow; r++) {
+          if (isSolidAt(leftCol, r, p)) {
+            p.x = (leftCol + 1) * ts;
+            break;
+          }
+        }
+      }
+
+      p.y += p.vy;
+      p.onGround = false;
+
+      if (p.vy > 0) {
+        const botRow = Math.floor((p.y + p.h) / ts);
+        const leftCol = Math.floor(p.x / ts);
+        const rightCol = Math.floor((p.x + p.w - 0.01) / ts);
+        for (let c = leftCol; c <= rightCol; c++) {
+          if (isSolidAt(c, botRow, p)) {
+            p.y = botRow * ts - p.h;
+            p.vy = 0;
+            p.onGround = true;
+            break;
+          }
+        }
+      } else if (p.vy < 0) {
+        const topRow = Math.floor(p.y / ts);
+        const leftCol = Math.floor(p.x / ts);
+        const rightCol = Math.floor((p.x + p.w - 0.01) / ts);
+        for (let c = leftCol; c <= rightCol; c++) {
+          if (isSolidAt(c, topRow, p)) {
+            p.y = (topRow + 1) * ts;
+            p.vy = 0;
+            break;
+          }
+        }
+      }
+
+      if (hitsHazard(p) || p.y > gameplayCanvas.height + ts) {
+        p.x = p.spawnX;
+        p.y = p.spawnY;
+        p.vx = 0;
+        p.vy = 0;
+      }
+
+      gameplayCtx.fillStyle = p.bgColor;
+      gameplayCtx.fillRect(0, 0, gameplayCanvas.width, gameplayCanvas.height);
+
+      for (let r = 0; r < p.size; r++) {
+        for (let c = 0; c < p.size; c++) {
+          const blockType = p.worldBlocks[r * p.size + c];
+          if (blockType && LOADED_IMAGES[blockType]) {
+            gameplayCtx.drawImage(LOADED_IMAGES[blockType], c * ts, r * ts, ts, ts);
+          }
+        }
+      }
+
+      drawCharacterSprite(gameplayCtx, p);
+
+      playAnimId = requestAnimationFrame(stepGameplay);
+    }
+
+    function launchGameWithLoading(game) {
+      detailOverlay.classList.remove('open');
+      loadingTextEl.textContent = `Loading "${game.title || 'Untitled World'}"...`;
+      loadingOverlay.classList.add('open');
+
+      setTimeout(() => {
+        loadingOverlay.classList.remove('open');
+        gameplayTitleEl.textContent = game.title || 'Untitled World';
+        resetGameWorld(game);
+        gameplayOverlay.classList.add('open');
+        if (playAnimId) cancelAnimationFrame(playAnimId);
+        playAnimId = requestAnimationFrame(stepGameplay);
+      }, 2200);
+    }
+
+    function closeGameplay() {
+      gameplayOverlay.classList.remove('open');
+      playKeys = { left: false, right: false, jump: false };
+      if (playAnimId) {
+        cancelAnimationFrame(playAnimId);
+        playAnimId = null;
+      }
+    }
+
+    detailPlayBtn.addEventListener('click', () => {
+      if (activeGame) launchGameWithLoading(activeGame);
+    });
+
+    gameplayRestartBtn.addEventListener('click', () => {
+      if (activeGame) resetGameWorld(activeGame);
+    });
+
+    gameplayExitBtn.addEventListener('click', closeGameplay);
+
+    window.addEventListener('keydown', (e) => {
+      if (!gameplayOverlay.classList.contains('open')) return;
+      if (['ArrowLeft', 'KeyA'].includes(e.code)) {
+        e.preventDefault();
+        playKeys.left = true;
+      } else if (['ArrowRight', 'KeyD'].includes(e.code)) {
+        e.preventDefault();
+        playKeys.right = true;
+      } else if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) {
+        e.preventDefault();
+        playKeys.jump = true;
+      } else if (e.code === 'Escape') {
+        closeGameplay();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (['ArrowLeft', 'KeyA'].includes(e.code)) playKeys.left = false;
+      if (['ArrowRight', 'KeyD'].includes(e.code)) playKeys.right = false;
+      if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) playKeys.jump = false;
+    });
+
+    function bindHoldButton(btn, keyName) {
+      const down = (e) => { e.preventDefault(); playKeys[keyName] = true; };
+      const up = (e) => { e.preventDefault(); playKeys[keyName] = false; };
+      btn.addEventListener('mousedown', down);
+      btn.addEventListener('touchstart', down, { passive: false });
+      window.addEventListener('mouseup', up);
+      btn.addEventListener('touchend', up);
+      btn.addEventListener('touchcancel', up);
+    }
+    bindHoldButton(gpLeftBtn, 'left');
+    bindHoldButton(gpJumpBtn, 'jump');
+    bindHoldButton(gpRightBtn, 'right');
+
+    async function loadHubGames() {
+      gridEl.innerHTML = '';
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Loading published worlds...';
+
+      const { data, error } = await supabase
+        .from('hub_games')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        statusEl.textContent = `Could not load games: ${error.message}`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        statusEl.textContent = 'No games published yet. Save a draft and click Publish to be first!';
+        return;
+      }
+
+      statusEl.style.display = 'none';
+
+      data.forEach((game) => {
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        const iconSrc = game.icon || 'grass.png';
+        const bgColor = game.bg_color || '#ffffff';
+        const size = game.grid_size || 20;
+
+        card.innerHTML = `
+          <div>
+            <div class="game-card-top">
+              <div class="game-icon" style="background-color: ${escapeHtml(bgColor)};">
+                <img src="${escapeHtml(iconSrc)}" alt="Game Icon" />
+              </div>
+              <div>
+                <div class="game-title">${escapeHtml(game.title)}</div>
+                <div class="game-creator">By ${escapeHtml(game.creator_name || 'Player')}</div>
+              </div>
+            </div>
+            <p class="game-desc" style="margin-top: 10px;">${escapeHtml(game.description || 'No description provided.')}</p>
+          </div>
+          <div class="game-footer">
+            <span>Grid ${size}×${size}</span>
+            <button type="button" class="play-btn">Play Game</button>
+          </div>
+        `;
+
+        card.querySelector('.play-btn').addEventListener('click', () => openGameDetails(game));
+        gridEl.appendChild(card);
+      });
+    }
+
+    refreshBtn.addEventListener('click', loadHubGames);
+    loadHubGames();
+  </script>
+</body>
+</html>
+
