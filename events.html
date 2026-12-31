@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chime — Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #111827;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 250;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      background-color: #f3f4f6;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: #111827;
+      border-radius: 2px;
+    }
+
+    .close-btn {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #374151;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+
+    /* Sidebar Overlay & Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 290;
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 270px;
+      height: 100vh;
+      background-color: #ffffff;
+      border-left: 1px solid #e5e7eb;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.06);
+      padding: 24px;
+      transform: translateX(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .sidebar-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-separator {
+      height: 1px;
+      background-color: #e5e7eb;
+      margin: 4px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #f9fafb;
+      color: #111827;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active {
+      color: #111827;
+    }
+
+    .nav-item.active .nav-label {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    .nav-item.active .nav-label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: #2563eb;
+      border-radius: 999px;
+    }
+
+    .nav-item.premium-link {
+      color: #b45309;
+    }
+
+    .nav-item.premium-link:hover {
+      background-color: #fffbeb;
+      color: #92400e;
+    }
+
+    /* Page Container */
+    .events-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 96px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Hero Event Card */
+    .event-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 38px rgba(30, 58, 138, 0.26);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .event-hero::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      top: -60px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .event-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .event-pill.status {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(110, 231, 183, 0.5);
+      color: #d1fae5;
+    }
+
+    .event-hero h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-hero p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-dates-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .dates-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dates-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bfdbfe;
+    }
+
+    .dates-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: #1d4ed8;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    /* Info Cards */
+    .info-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-heading svg {
+      width: 21px;
+      height: 21px;
+      color: #111827;
+      flex-shrink: 0;
+    }
+
+    /* Prizes Grid */
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .prize-box {
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid #e5e7eb;
+      background-color: #f8fafc;
+    }
+
+    .prize-box.first {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+    }
+
+    .prize-box.second {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border-color: #94a3b8;
+    }
+
+    .prize-box.third {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: #ea580c;
+    }
+
+    .prize-place {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4b5563;
+    }
+
+    .prize-box.first .prize-place {
+      color: #92400e;
+    }
+
+    .prize-box.second .prize-place {
+      color: #334155;
+    }
+
+    .prize-box.third .prize-place {
+      color: #9a3412;
+    }
+
+    .prize-amount {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .prize-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    /* Rules List */
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+    }
+
+    .rule-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rule-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rule-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .rule-desc {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    @media (max-width: 600px) {
+      .prizes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .event-hero h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <span class="header-title">Events</span>
+    <button type="button" id="open-menu-btn" class="menu-btn" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar-header">
+      <span class="sidebar-brand">Chime</span>
+      <button type="button" id="close-menu-btn" class="close-btn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav>
+      <ul class="nav-list">
+        <li>
+          <a href="homescreen.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            <span class="nav-label">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <span class="nav-label">Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="assets.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="nav-label">Asset Store</span>
+          </a>
+        </li>
+        <li>
+          <a href="wallet.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2.5 5 5a2.5 2.5 0 0 1-5 0" />
+              <line x1="12" y1="6" x2="12" y2="18" />
+            </svg>
+            <span class="nav-label">Wallet</span>
+          </a>
+        </li>
+        <li>
+          <a href="premium.html" class="nav-item premium-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span class="nav-label">Membership</span>
+          </a>
+        </li>
+        <li>
+          <a href="events.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span class="nav-label">Events</span>
+          </a>
+        </li>
+        <li aria-hidden="true">
+          <div class="nav-separator"></div>
+        </li>
+        <li>
+          <a href="settings.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="nav-label">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="events-container">
+    <div class="section-eyebrow">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Ongoing Event</span>
+    </div>
+
+    <section class="event-hero">
+      <div class="event-badge-row">
+        <span class="event-pill status">Live Now</span>
+        <span class="event-pill">Game Creation Contest</span>
+      </div>
+      <h1>New Year Celebration Game Jam</h1>
+      <p>
+        Create an original game on Chime celebrating the New Year! Think countdown adventures, fireworks displays, party challenges, or fresh-start worlds. Build it in the editor and publish it before the deadline for a chance to win massive CC rewards.
+      </p>
+      <div class="event-dates-bar">
+        <div class="dates-text">
+          <span class="dates-label">Event Duration</span>
+          <span class="dates-value">December 30th, 2026 &ndash; January 30th, 2027</span>
+        </div>
+        <a href="create1.html" class="cta-btn">Start Building</a>
+      </div>
+    </section>
+
+    <!-- Prizes -->
+    <section class="info-card">
+      <h2 class="card-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+        <span>Prizes</span>
+      </h2>
+
+      <div class="prizes-grid">
+        <div class="prize-box first">
+          <span class="prize-place">1st Place</span>
+          <span class="prize-amount">100,000 CC</span>
+          <span class="prize-sub">Grand Prize Winner</span>
+        </div>
+        <div class="prize-box second">
+          <span class="prize-place">2nd Place</span>
+          <span class="prize-amount">50,000 CC</span>
+          <span class="prize-sub">Runner-Up</span>
+        </div>
+        <div class="prize-box third">
+          <span class="prize-place">3rd Place</span>
+          <span class="prize-amount">10,000 CC</span>
+          <span class="prize-sub">Third Place</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="info-card">
+      <h2 class="card-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Rules &amp; Guidelines</span>
+      </h2>
+
+      <ul class="rules-list">
+        <li class="rule-item">
+          <span class="rule-num">1</span>
+          <div class="rule-content">
+            <span class="rule-title">Stay on Theme</span>
+            <span class="rule-desc">Your game must be clearly related to celebrating the New Year (such as countdowns, fireworks, parties, winter celebrations, or 2027 themes).</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">2</span>
+          <div class="rule-content">
+            <span class="rule-title">Original Work Only</span>
+            <span class="rule-desc">Every entry must be created by you during the event window. Do not copy or re-upload someone else's game or draft.</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">3</span>
+          <div class="rule-content">
+            <span class="rule-title">One Entry Per Creator</span>
+            <span class="rule-desc">You may submit one game per Chime community name. Make sure it is saved and ready before the deadline.</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">4</span>
+          <div class="rule-content">
+            <span class="rule-title">Meet the Deadline</span>
+            <span class="rule-desc">Entries must be submitted between December 30th, 2026 and January 30th, 2027. Late submissions will not be judged.</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">5</span>
+          <div class="rule-content">
+            <span class="rule-title">Keep It Safe &amp; Respectful</span>
+            <span class="rule-desc">No inappropriate content, harassment, spam, or banned community names. All entries must follow Chime community standards.</span>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">6</span>
+          <div class="rule-content">
+            <span class="rule-title">No Exploits or Vote Manipulation</span>
+            <span class="rule-desc">Do not use fake accounts or unfair methods to boost likes, comments, or visibility. Breaking this rule leads to disqualification.</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const openMenuBtn = document.getElementById('open-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      sidebar.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+      sidebar.setAttribute('aria-hidden', 'true');
+    }
+
+    openMenuBtn.addEventListener('click', openSidebar);
+    closeMenuBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+  </script>
+</body>
+</html>
+
